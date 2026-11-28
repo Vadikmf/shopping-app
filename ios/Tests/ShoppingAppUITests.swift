@@ -99,7 +99,7 @@ final class ShoppingAppUITests: XCTestCase {
         app.textFields["nameField"].typeText("Яйца")
         let stepper = app.steppers["qtyStepper"]
         if stepper.waitForExistence(timeout: 3) {
-            stepper.buttons.lastMatch.tap()   // «+»: 1 → 2
+            stepper.buttons.allElementsBoundByIndex.last?.tap()   // «+»: 1 → 2
         } else {
             let inc = app.buttons.matching(
                 NSPredicate(format: "label CONTAINS[c] 'increment'")
