@@ -3,22 +3,21 @@
     {
       "id" : "B7F4C2D1-6E5A-4C3B-9D8E-1A2B3C4D5E6F",
       "name" : "Default",
-      "options" : {
-        "storeKitConfiguration" : "Store.storekit"
-      }
+      "options" : { }
     }
   ],
-  "info" : {
-    "identifier" : "A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D",
-    "title" : "UITests",
-    "version" : "1.4"
+  "defaultOptions" : {
+    "storeKitConfiguration" : {
+      "identifier" : "Store.storekit"
+    }
   },
   "testTargets" : [
     {
       "parallelizable" : false,
       "target" : {
-        "kind" : "regular",
-        "target" : "ShoppingAppUITests"
+        "containerPath" : "container:ShoppingApp.xcodeproj",
+        "identifier" : "REPLACED_IN_CI",
+        "name" : "ShoppingAppUITests"
       }
     }
   ],

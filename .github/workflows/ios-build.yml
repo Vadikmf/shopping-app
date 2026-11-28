@@ -59,6 +59,39 @@ jobs:
           echo "ios=$OS" >> "$GITHUB_OUTPUT"
           echo "pinned simulator runtime: iOS $OS"
 
+      - name: Wire test plan with real pbxproj target ids
+        run: |
+          python3 - <<'PY'
+          import re, json, uuid
+          pbx = open('ShoppingApp.xcodeproj/project.pbxproj', encoding='utf-8').read()
+          def tid(name):
+              m = re.search(r'([0-9A-F]{24}) /\* %s \*/ = \{\s*isa = PBXNativeTarget;' % name, pbx)
+              if not m:
+                  raise SystemExit('PBXNativeTarget id not found for ' + name)
+              return m.group(1)
+          uit, app = tid('ShoppingAppUITests'), tid('ShoppingApp')
+          plan = {
+              "configurations": [{"id": str(uuid.uuid4()).upper(), "name": "Default", "options": {}}],
+              "defaultOptions": {
+                  "storeKitConfiguration": {"identifier": "Store.storekit"},
+                  "targetForVariableExpansion": {
+                      "containerPath": "container:ShoppingApp.xcodeproj",
+                      "identifier": app, "name": "ShoppingApp",
+                  },
+              },
+              "testTargets": [{
+                  "parallelizable": False,
+                  "target": {
+                      "containerPath": "container:ShoppingApp.xcodeproj",
+                      "identifier": uit, "name": "ShoppingAppUITests",
+                  },
+              }],
+              "version": 1,
+          }
+          json.dump(plan, open('UITests.xctestplan', 'w'), indent=2)
+          print('plan wired: uitests=%s app=%s' % (uit, app))
+          PY
+
       - name: UI test (flow + paywall, iPhone 16)
         run: |
           rm -rf test.xcresult

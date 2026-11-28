@@ -77,7 +77,7 @@ schemes:
     test:
       testPlans:
         - path: UITests.xctestplan
-          default: true
+          defaultPlan: true
       targets:
         - name: ShoppingAppUITests
           parallelizable: false
