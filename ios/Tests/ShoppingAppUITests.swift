@@ -89,7 +89,9 @@ final class ShoppingAppUITests: XCTestCase {
         for t in order {
             t.tap()
             let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-            let allow = springboard.buttons["Разрешить"]
+            let allow = springboard.buttons["Разрешить"].exists
+                ? springboard.buttons["Разрешить"]
+                : springboard.buttons["Allow"]
             if allow.waitForExistence(timeout: 2) { allow.tap() }
             if app.staticTexts["Время"].waitForExistence(timeout: 3) { return }
         }
@@ -279,14 +281,19 @@ final class ShoppingAppUITests: XCTestCase {
         sleep(2)
         shot("17-live-activity")
 
-        // ── тёмная тема
-        XCUIDevice.shared.appearance = .dark
+        // ── тёмная тема: перезапуск с явным interface style —
+        // XCUIDevice.appearance после системных алертов ненадёжен
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU",
+                               "-AppleInterfaceStyle", "Dark"]
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15),
+                      "dark relaunch did not show Купить")
         sleep(1)
-        shot("18-dark-bought")
-        tapAt(app.tabBars.buttons["Купить"], "tab-Купить")
+        shot("18-dark-buy")
+        tapAt(app.tabBars.buttons["Куплено"], "tab-Куплено")
         sleep(1)
-        shot("19-dark-buy")
-        XCUIDevice.shared.appearance = .light
+        shot("19-dark-bought")
 
         // ── английская локаль (перезапуск приложения)
         app.terminate()
