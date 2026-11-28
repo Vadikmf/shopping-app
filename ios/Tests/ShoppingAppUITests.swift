@@ -188,6 +188,9 @@ final class ShoppingAppUITests: XCTestCase {
         // очистка поиска (кнопка «Clear text» внутри поля)
         let clearBtn = app.searchFields.firstMatch.buttons.firstMatch
         if clearBtn.waitForExistence(timeout: 3) { clearBtn.tap() }
+        // закрыть клавиатуру: тап по пустой области под списком,
+        // иначе toolbar с sortMenu «уезжает» и тапы по таб-бару падают
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52)).tap()
         sleep(1)
         XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
                       "search clear failed")
@@ -200,7 +203,7 @@ final class ShoppingAppUITests: XCTestCase {
         shot("11-buy-tab")
 
         // ── вкладка «Куплено»
-        tap(app.tabBars.buttons["Куплено"], "tab-Куплено")
+        tapAt(app.tabBars.buttons["Куплено"], "tab-Куплено")
         XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5))
         shot("12-bought-tab")
 
@@ -222,7 +225,7 @@ final class ShoppingAppUITests: XCTestCase {
         XCUIDevice.shared.appearance = .dark
         sleep(1)
         shot("16-dark-bought")
-        tap(app.tabBars.buttons["Купить"], "tab-Купить")
+        tapAt(app.tabBars.buttons["Купить"], "tab-Купить")
         sleep(1)
         shot("17-dark-buy")
         XCUIDevice.shared.appearance = .light
