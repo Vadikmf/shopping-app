@@ -9,7 +9,7 @@ targets:
     type: application
     platform: iOS
     sources:
-      - ShoppingApp
+      - ios/ShoppingApp
     info:
       path: Support/Info.plist
       properties:
