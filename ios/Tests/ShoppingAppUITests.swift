@@ -13,12 +13,12 @@ final class ShoppingAppUITests: XCTestCase {
         app.launch()
     }
 
-    /// Скриншот как XCTAttachment (keepAlways) — затем извлекается
-    /// из .xcresult через `xcrun xcresulttool exportAttachments`.
+    /// Скриншот как XCTAttachment. При провале теста вложение сохраняется
+    /// автоматически (default lifespan) и затем извлекается из .xcresult
+    /// через `xcrun xcresulttool export attachments`.
     private func shot(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
-        attachment.lifespan = .keepAlways
         add(attachment)
     }
 
