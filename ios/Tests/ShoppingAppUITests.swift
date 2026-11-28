@@ -31,16 +31,20 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
         shot("02-add-form")
 
-        // Переключаем тумблер веса тремя стратегиями: тап по подписи,
-        // тап по switch напрямую, тап по ячейке. Первая показавшаяся
-        // weightField побеждает.
-        app.staticTexts["Указать вес / количество"].tap()
-        if !app.textFields["weightField"].waitForExistence(timeout: 3),
-           app.switches.firstMatch.waitForExistence(timeout: 3) {
-            app.switches.firstMatch.tap()
-        }
+        // Тап по позиции тумблера «как пальцем»: на 60 пунктов правее
+        // конца подписи строки (там, где бегунок switch).
+        let row = app.staticTexts["Указать вес / количество"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        let f = row.frame
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+           .withOffsetTranslation(CGVector(dx: f.maxX + 60, dy: f.midY))
+           .tap()
+        // Даум дерева элементов на случай, если снова не переключилось.
         if !app.textFields["weightField"].waitForExistence(timeout: 3) {
-            app.cells.matching(identifier: "weightToggle").firstMatch.tap()
+            let dump = XCTAttachment(string: app.debugDescription)
+            dump.name = "hierarchy-at-weight"
+            add(dump)
+            app.switches.firstMatch.tap()
         }
         XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
         app.textFields["weightField"].tap()
