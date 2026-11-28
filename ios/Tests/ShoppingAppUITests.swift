@@ -31,9 +31,10 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
         shot("02-add-form")
 
-        // Switch тапается до открытия клавиатуры: иначе первый тап
-        // уходит на закрытие клавиатуры.
-        app.switches["weightToggle"].tap()
+        // Тапаем по подписи строки: в SwiftUI идентификатор Toggle
+        // сидит на ячейке, а не на самом switch, и тап по switch
+        // не всегда его переключает.
+        app.staticTexts["вес/шт."].tap()
         XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
         app.textFields["weightField"].tap()
         app.textFields["weightField"].typeText("1")
