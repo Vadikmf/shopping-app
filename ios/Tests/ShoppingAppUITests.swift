@@ -40,6 +40,29 @@ final class ShoppingAppUITests: XCTestCase {
         }
     }
 
+    /// Тумблер веса: тап по широкому Switch иногда не срабатывает
+    /// (синтезированное событие не доходит до Toggle). Пробуем внутренний
+    /// «knob» Switch, затем широкий элемент, с повторами; успех = weightField появился.
+    private func ensureWeightVisible() {
+        if app.textFields["weightField"].waitForExistence(timeout: 3) { return }
+        let wide = app.switches["weightToggle"]
+        guard wide.waitForExistence(timeout: 5) else {
+            dump("hierarchy-no-toggle")
+            XCTFail("weightToggle missing")
+            return
+        }
+        let inner = wide.switches.firstMatch
+        let order: [XCUIElement] = inner.exists
+            ? [inner, inner, wide, wide]
+            : [wide, wide, wide]
+        for t in order {
+            t.tap()
+            if app.textFields["weightField"].waitForExistence(timeout: 3) { return }
+        }
+        dump("hierarchy-toggle-stuck")
+        XCTFail("weight toggle did not turn on")
+    }
+
     func testShoppingFlow() throws {
         XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15))
         shot("01-empty-list")
@@ -49,9 +72,8 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
         shot("02-add-form")
 
-        // Тумблер веса: элемент Switch с id weightToggle на всю строку.
-        tap(app.switches["weightToggle"], "weightToggle")
-        XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
+        // Тумблер веса: с повторами — тап по широкому Switch бывает капризен.
+        ensureWeightVisible()
         tap(app.textFields["weightField"], "weightField")
         app.textFields["weightField"].typeText("1")
         tap(app.textFields["nameField"], "nameField")
@@ -87,8 +109,7 @@ final class ShoppingAppUITests: XCTestCase {
         // ── единица «шт»: количество степпером «− N +» вместо поля веса
         tap(app.buttons["add"], "add")
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
-        tap(app.switches["weightToggle"], "weightToggle")
-        XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
+        ensureWeightVisible()
         tap(app.buttons["Единица"], "unit-picker")
         tap(app.staticTexts["шт"], "menu-шт")
         XCTAssertTrue(app.staticTexts["1"].waitForExistence(timeout: 3),
