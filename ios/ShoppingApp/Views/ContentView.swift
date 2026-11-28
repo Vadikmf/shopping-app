@@ -76,6 +76,7 @@ struct ContentView: View {
                     } label: {
                         Image(systemName: "plus")
                     }
+                    .accessibilityIdentifier("add")
                 }
             }
             .sheet(isPresented: $showingAdd) {

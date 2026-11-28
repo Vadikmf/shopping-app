@@ -23,5 +23,20 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build
 
-      - name: Install UIKit smoke test (unit)
-        run: echo "Build OK — code compiles under iOS SDK"
+      - name: UI test with screenshots
+        run: |
+          mkdir -p screenshots
+          export SHOT_DIR="$PWD/screenshots"
+          xcodebuild test \
+            -project ShoppingApp.xcodeproj -scheme ShoppingApp \
+            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+            -only-testing:ShoppingAppUITests \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/*.png
+          if-no-files-found: warn

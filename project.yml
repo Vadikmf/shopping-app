@@ -20,3 +20,28 @@ targets:
         SWIFT_VERSION: "5.9"
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1,2"
+
+  ShoppingAppUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - ios/Tests
+    dependencies:
+      - target: ShoppingApp
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  ShoppingApp:
+    build:
+      targets:
+        ShoppingApp: all
+        ShoppingAppUITests: [test]
+    test:
+      gatherCoverageData: false
+      targets:
+        - name: ShoppingAppUITests
+          parallelizable: false
+          randomizeOrder: false

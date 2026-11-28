@@ -19,6 +19,7 @@ struct ItemRowView: View {
                     )
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("toggle")
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.name)

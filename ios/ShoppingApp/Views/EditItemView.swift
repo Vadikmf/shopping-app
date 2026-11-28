@@ -29,13 +29,16 @@ struct EditItemView: View {
             Form {
                 Section("Наименование") {
                     TextField("Например: Молоко", text: $name)
+                        .accessibilityIdentifier("nameField")
                 }
 
                 Section {
                     Toggle("Указать вес / количество", isOn: $hasWeight.animation())
+                        .accessibilityIdentifier("weightToggle")
                     if hasWeight {
                         TextField("Например: 1,2", text: $weight)
                             .keyboardType(.decimalPad)
+                            .accessibilityIdentifier("weightField")
                         Picker("Единица", selection: $unit) {
                             ForEach(Unit.allCases, id: \.self) { unit in
                                 Text(unit.rawValue).tag(unit)
@@ -49,6 +52,7 @@ struct EditItemView: View {
                 Section("Цена — необязательно") {
                     TextField("Например: 89", text: $price)
                         .keyboardType(.decimalPad)
+                        .accessibilityIdentifier("priceField")
                 }
 
                 Section {
@@ -62,6 +66,7 @@ struct EditItemView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Сохранить") { save() }
+                        .accessibilityIdentifier("save")
                         .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }
