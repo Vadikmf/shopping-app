@@ -17,6 +17,8 @@ struct EditItemView: View {
     @State private var hasWeight = false
     @State private var category = ItemCategory.none.rawValue
     @State private var price = ""
+    @State private var hasReminder = false
+    @State private var reminderDate = Date().addingTimeInterval(3600)
 
     init(item: ShoppingItem, onDeleted: ((DeletedSnapshot) -> Void)? = nil) {
         self.item = item
@@ -28,6 +30,8 @@ struct EditItemView: View {
         _hasWeight = State(initialValue: item.weight != nil)
         _category = State(initialValue: item.category)
         _price = State(initialValue: item.price.map(ShoppingItem.formatNumber) ?? "")
+        _hasReminder = State(initialValue: item.reminderAt != nil)
+        _reminderDate = State(initialValue: item.reminderAt ?? Date().addingTimeInterval(3600))
     }
 
     var body: some View {
@@ -97,6 +101,21 @@ struct EditItemView: View {
                         .accessibilityIdentifier("priceField")
                 }
 
+                Section("Напоминание — необязательно") {
+                    Toggle("Напомнить", isOn: $hasReminder.animation())
+                        .accessibilityIdentifier("reminderToggle")
+                        .onChange(of: hasReminder) { _, on in
+                            if on { Reminders.requestAccess() }
+                        }
+                    if hasReminder {
+                        DatePicker(
+                            "Время", selection: $reminderDate,
+                            in: Date.now...Date.now.addingTimeInterval(60 * 60 * 24 * 30)
+                        )
+                        .accessibilityIdentifier("reminderDate")
+                    }
+                }
+
                 Section {
                     Button("Удалить позицию", role: .destructive) { delete() }
                         .accessibilityIdentifier("deleteButton")
@@ -129,7 +148,13 @@ struct EditItemView: View {
         item.unit = hasWeight ? unit : nil
         item.price = Self.parseNumber(price)
         item.category = category
+        item.reminderAt = hasReminder ? reminderDate : nil
         try? context.save()
+        Reminders.cancel(name: item.name)
+        if hasReminder {
+            Reminders.schedule(name: item.name, at: reminderDate)
+        }
+        ListSync.sync(context: context)
         return true
     }
 
@@ -140,8 +165,10 @@ struct EditItemView: View {
 
     private func delete() {
         let snapshot = DeletedSnapshot.from(item)
+        Reminders.cancel(name: item.name)
         context.delete(item)
         try? context.save()
+        ListSync.sync(context: context)
         onDeleted?(snapshot)
         dismiss()
     }

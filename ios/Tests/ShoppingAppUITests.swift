@@ -63,6 +63,31 @@ final class ShoppingAppUITests: XCTestCase {
         XCTFail("weight toggle did not turn on")
     }
 
+    /// Включает тумблер «Напомнить» и ждёт появления строки «Время»;
+    /// по пути закрывает системный запрос «Разрешить уведомления».
+    private func ensureReminderOn() {
+        if app.staticTexts["Время"].waitForExistence(timeout: 3) { return }
+        let wide = app.switches["reminderToggle"]
+        guard wide.waitForExistence(timeout: 5) else {
+            dump("hierarchy-no-reminder-toggle")
+            XCTFail("reminderToggle missing")
+            return
+        }
+        let inner = wide.switches.firstMatch
+        let order: [XCUIElement] = inner.exists
+            ? [inner, inner, wide, wide]
+            : [wide, wide, wide]
+        for t in order {
+            t.tap()
+            let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+            let allow = springboard.buttons["Разрешить"]
+            if allow.waitForExistence(timeout: 2) { allow.tap() }
+            if app.staticTexts["Время"].waitForExistence(timeout: 3) { return }
+        }
+        dump("hierarchy-reminder-stuck")
+        XCTFail("reminder toggle did not turn on")
+    }
+
     /// Toolbar-элементы (sortMenu) иногда падают на «scroll to visible» —
     /// жмём по координатам центра элемента, минуя AX-скролл.
     private func tapAt(_ element: XCUIElement, _ label: String) {
@@ -223,16 +248,33 @@ final class ShoppingAppUITests: XCTestCase {
         shot("14-undo-snackbar")
         tap(app.buttons["undoButton"], "undoButton")
         XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
-                      "undo did not restore")
+                      "undo did not restore Молоко")
         shot("15-restored")
+
+        // ── напоминание: в форме — тумблер «Напомнить» + дата (скриншот)
+        tapAt(app.tabBars.buttons["Купить"], "tab-Купить")
+        XCTAssertTrue(app.staticTexts["Яйца"].waitForExistence(timeout: 5),
+                      "Яйца missing before reminder")
+        tap(app.staticTexts["Яйца"], "row-Яйца")
+        ensureReminderOn()
+        shot("16-reminder")
+        tap(app.buttons["save"], "save-reminder")
+        XCTAssertTrue(app.staticTexts["Яйца"].waitForExistence(timeout: 5),
+                      "Яйца missing after reminder save")
+        sleep(1)
+
+        // ── Live Activity «Покупки: N из M» (динамический островок)
+        tapAt(app.buttons["liveAct"], "liveAct")
+        sleep(2)
+        shot("17-live-activity")
 
         // ── тёмная тема
         XCUIDevice.shared.appearance = .dark
         sleep(1)
-        shot("16-dark-bought")
+        shot("18-dark-bought")
         tapAt(app.tabBars.buttons["Купить"], "tab-Купить")
         sleep(1)
-        shot("17-dark-buy")
+        shot("19-dark-buy")
         XCUIDevice.shared.appearance = .light
 
         // ── английская локаль (перезапуск приложения)
@@ -241,10 +283,10 @@ final class ShoppingAppUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["Buy"].waitForExistence(timeout: 15),
                       "EN localization failed")
-        shot("18-en-buy")
+        shot("20-en-buy")
         tap(app.tabBars.buttons["Bought"], "tab-Bought")
         XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
                       "data must survive relaunch")
-        shot("19-en-bought")
+        shot("21-en-bought")
     }
 }

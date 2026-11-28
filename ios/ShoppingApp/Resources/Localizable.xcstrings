@@ -1,53 +1,575 @@
 {
   "sourceLanguage": "ru",
-  "version": "1.0",
   "strings": {
-    "Купить": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Buy" } } } },
-    "Куплено": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Bought" } } } },
-    "Покупать нечего": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Nothing to buy" } } } },
-    "Нажмите «+», чтобы добавить позицию.": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Tap “+” to add an item." } } } },
-    "Пусто": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Empty" } } } },
-    "Отметьте позицию кружком — она попадёт сюда.": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Tap the circle on an item — it will move here." } } } },
-    "Предполагаемая сумма: %@": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Estimated total: %@" } } } },
-    "Поиск": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Search" } } } },
-    "Сортировка": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Sort" } } } },
-    "По дате добавления": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "By date added" } } } },
-    "По цене": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "By price" } } } },
-    "По категории": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "By category" } } } },
-    "По названию": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "By name" } } } },
-    "Позиция удалена": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Item deleted" } } } },
-    "Отменить": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Undo" } } } },
-    "Наименование": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Name" } } } },
-    "Например: Молоко": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "For example: Milk" } } } },
-    "Указать вес / количество": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Specify weight / quantity" } } } },
-    "Вес / количество — необязательно": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Weight / quantity — optional" } } } },
-    "Например: 1,2": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "For example: 1.2" } } } },
-    "Единица": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Unit" } } } },
-    "Количество": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Quantity" } } } },
-    "Категория": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Category" } } } },
-    "Категория — необязательно": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Category — optional" } } } },
-    "Цена — необязательно": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Price — optional" } } } },
-    "Например: 89": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "For example: 89" } } } },
-    "Новая позиция": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "New item" } } } },
-    "Отмена": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Cancel" } } } },
-    "Добавить": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Add" } } } },
-    "Сохранить": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Save" } } } },
-    "Редактирование": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Edit item" } } } },
-    "Удалить позицию": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Delete item" } } } },
-    "г": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "g" } } } },
-    "кг": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "kg" } } } },
-    "мл": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "ml" } } } },
-    "л": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "l" } } } },
-    "шт": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "pcs" } } } },
-    "упак": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "pack" } } } },
-    "Без категории": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "No category" } } } },
-    "Продукты": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Groceries" } } } },
-    "Фрукты и овощи": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Fruits & vegetables" } } } },
-    "Молочное": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Dairy" } } } },
-    "Мясо и рыба": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Meat & fish" } } } },
-    "Хлеб и выпечка": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Bakery" } } } },
-    "Напитки": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Drinks" } } } },
-    "Бытовое": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Household" } } } },
-    "Другое": { "localizations": { "en": { "stringUnit": { "state": "translated", "value": "Other" } } } }
-  }
+    "Без категории": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No category"
+          }
+        }
+      }
+    },
+    "Бытовое": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Household"
+          }
+        }
+      }
+    },
+    "Вес / количество — необязательно": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weight / quantity — optional"
+          }
+        }
+      }
+    },
+    "Время": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "Добавить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        }
+      }
+    },
+    "Другое": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "Единица": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unit"
+          }
+        }
+      }
+    },
+    "Категория": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category"
+          }
+        }
+      }
+    },
+    "Категория — необязательно": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Category — optional"
+          }
+        }
+      }
+    },
+    "Количество": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quantity"
+          }
+        }
+      }
+    },
+    "Купить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buy"
+          }
+        }
+      }
+    },
+    "Куплено": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bought"
+          }
+        }
+      }
+    },
+    "Куплено: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bought: %lld"
+          }
+        }
+      }
+    },
+    "Молочное": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dairy"
+          }
+        }
+      }
+    },
+    "Мясо и рыба": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meat & fish"
+          }
+        }
+      }
+    },
+    "Нажмите «+», чтобы добавить позицию.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap “+” to add an item."
+          }
+        }
+      }
+    },
+    "Наименование": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "Напитки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drinks"
+          }
+        }
+      }
+    },
+    "Напоминание — необязательно": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reminder — optional"
+          }
+        }
+      }
+    },
+    "Напомнить": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remind me"
+          }
+        }
+      }
+    },
+    "Например: 1,2": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For example: 1.2"
+          }
+        }
+      }
+    },
+    "Например: 89": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For example: 89"
+          }
+        }
+      }
+    },
+    "Например: Молоко": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For example: Milk"
+          }
+        }
+      }
+    },
+    "Новая позиция": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New item"
+          }
+        }
+      }
+    },
+    "Осталось купить": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left to buy"
+          }
+        }
+      }
+    },
+    "Осталось купить: %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left to buy: %lld"
+          }
+        }
+      }
+    },
+    "Отмена": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Отменить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "Отметьте позицию кружком — она попадёт сюда.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap the circle on an item — it will move here."
+          }
+        }
+      }
+    },
+    "По дате добавления": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By date added"
+          }
+        }
+      }
+    },
+    "По категории": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By category"
+          }
+        }
+      }
+    },
+    "По названию": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By name"
+          }
+        }
+      }
+    },
+    "По цене": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "By price"
+          }
+        }
+      }
+    },
+    "Позиция удалена": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item deleted"
+          }
+        }
+      }
+    },
+    "Поиск": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "Покупать нечего": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to buy"
+          }
+        }
+      }
+    },
+    "Покупки": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shopping"
+          }
+        }
+      }
+    },
+    "Покупки: %lld из %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shopping: %lld of %lld"
+          }
+        }
+      }
+    },
+    "Предполагаемая сумма: %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated total: %@"
+          }
+        }
+      }
+    },
+    "Продукты": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Groceries"
+          }
+        }
+      }
+    },
+    "Пусто": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        }
+      }
+    },
+    "Редактирование": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit item"
+          }
+        }
+      }
+    },
+    "Сортировка": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort"
+          }
+        }
+      }
+    },
+    "Сохранить": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save"
+          }
+        }
+      }
+    },
+    "Список покупок": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shopping list"
+          }
+        }
+      }
+    },
+    "Удалить позицию": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete item"
+          }
+        }
+      }
+    },
+    "Указать вес / количество": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Specify weight / quantity"
+          }
+        }
+      }
+    },
+    "Фрукты и овощи": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fruits & vegetables"
+          }
+        }
+      }
+    },
+    "Хлеб и выпечка": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bakery"
+          }
+        }
+      }
+    },
+    "Цена — необязательно": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Price — optional"
+          }
+        }
+      }
+    },
+    "г": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "g"
+          }
+        }
+      }
+    },
+    "кг": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kg"
+          }
+        }
+      }
+    },
+    "л": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "l"
+          }
+        }
+      }
+    },
+    "мл": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ml"
+          }
+        }
+      }
+    },
+    "упак": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pack"
+          }
+        }
+      }
+    },
+    "шт": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pcs"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
 }

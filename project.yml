@@ -11,6 +11,11 @@ targets:
     platform: iOS
     sources:
       - ios/ShoppingApp
+      - ios/Shared
+    dependencies:
+      - target: ShoppingWidget
+    entitlements:
+      path: Support/ShoppingApp.entitlements
     info:
       path: Support/Info.plist
       properties:
@@ -22,6 +27,27 @@ targets:
         SWIFT_VERSION: "5.9"
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "1,2"
+
+  ShoppingWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - ios/Widget
+      - ios/Shared
+      - ios/ShoppingApp/Resources/Localizable.xcstrings
+    entitlements:
+      path: Support/Widget.entitlements
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: NO
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.ShoppingApp.widget
+    info:
+      path: Support/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Покупки
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
   ShoppingAppUITests:
     type: bundle.ui-testing

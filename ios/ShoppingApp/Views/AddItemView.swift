@@ -14,6 +14,8 @@ struct AddItemView: View {
     @State private var hasWeight = false
     @State private var category = ItemCategory.none.rawValue
     @State private var price = ""
+    @State private var hasReminder = false
+    @State private var reminderDate = Date().addingTimeInterval(3600)
 
     var body: some View {
         NavigationStack {
@@ -81,6 +83,21 @@ struct AddItemView: View {
                         .keyboardType(.decimalPad)
                         .accessibilityIdentifier("priceField")
                 }
+
+                Section("Напоминание — необязательно") {
+                    Toggle("Напомнить", isOn: $hasReminder.animation())
+                        .accessibilityIdentifier("reminderToggle")
+                        .onChange(of: hasReminder) { _, on in
+                            if on { Reminders.requestAccess() }
+                        }
+                    if hasReminder {
+                        DatePicker(
+                            "Время", selection: $reminderDate,
+                            in: Date.now...Date.now.addingTimeInterval(60 * 60 * 24 * 30)
+                        )
+                        .accessibilityIdentifier("reminderDate")
+                    }
+                }
             }
             .navigationTitle("Новая позиция")
             .toolbar {
@@ -124,6 +141,10 @@ struct AddItemView: View {
             ))
         }
         try? context.save()
+        if hasReminder {
+            Reminders.schedule(name: trimmed, at: reminderDate)
+        }
+        ListSync.sync(context: context)
         dismiss()
     }
 

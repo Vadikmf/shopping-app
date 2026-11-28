@@ -1,7 +1,7 @@
 name: iOS build check
 on:
   push:
-    paths: ['ios/**', 'project.yml', '.github/**']
+    paths: ['ios/**', 'Support/**', 'project.yml', '.github/**']
   workflow_dispatch:
 
 jobs:

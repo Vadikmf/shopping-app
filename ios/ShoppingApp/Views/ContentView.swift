@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import ActivityKit
 
 struct ContentView: View {
     @Environment(\.modelContext) private var context
@@ -22,7 +23,8 @@ struct ContentView: View {
     @State private var editingItem: ShoppingItem?
     @State private var searchText = ""
     @State private var deletedSnapshot: DeletedSnapshot?
-    @State private var undoToken = 0
+    @State private var undoToken: Int = 0
+    @State private var liveStarted = false
     @AppStorage("sortKey") private var sortKey = "date"
 
     var body: some View {
@@ -63,6 +65,8 @@ struct ContentView: View {
                     deletedSnapshot = nil
                     context.insert(snapshot.restore())
                     try? context.save()
+                    ListSync.sync(context: context)
+                    refreshLiveActivity()
                 }
                 .buttonStyle(.borderless)
                 .accessibilityIdentifier("undoButton")
@@ -114,6 +118,7 @@ struct ContentView: View {
             .toolbar {
                 addButton
                 ToolbarItem(placement: .primaryAction) { sortMenu }
+                liveActButton
             }
         }
     }
@@ -210,6 +215,54 @@ struct ContentView: View {
         item.isPurchased.toggle()
         item.purchasedAt = item.isPurchased ? .now : nil
         try? context.save()
+        ListSync.sync(context: context)
+        refreshLiveActivity()
+    }
+
+    // MARK: — Live Activity «Покупки: N из M»
+
+    private var liveActButton: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Button { toggleLiveActivity() } label: {
+                Image(systemName: liveStarted ? "stop.circle" : "play.circle")
+            }
+            .accessibilityIdentifier("liveAct")
+        }
+    }
+
+    private var liveState: ShopActivityAttributes.ContentState {
+        ShopActivityAttributes.ContentState(
+            bought: bought.count, total: toBuy.count + bought.count)
+    }
+
+    private func toggleLiveActivity() {
+        if !liveStarted {
+            guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+            let state = liveState
+            Task {
+                _ = try? await Activity<ShopActivityAttributes>.request(
+                    attributes: ShopActivityAttributes(title: "Покупки"),
+                    initialContentState: state,
+                    pushType: nil)
+                await MainActor.run { liveStarted = true }
+            }
+        } else {
+            Task {
+                for activity in Activity<ShopActivityAttributes>.activities {
+                    await activity.end(using: nil, dismissalPolicy: .immediate)
+                }
+                await MainActor.run { liveStarted = false }
+            }
+        }
+    }
+
+    private func refreshLiveActivity() {
+        let state = liveState
+        Task {
+            for activity in Activity<ShopActivityAttributes>.activities {
+                await activity.update(using: state)
+            }
+        }
     }
 
     /// Сумма только тех позиций «Купить», у которых указана цена.

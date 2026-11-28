@@ -68,6 +68,9 @@ final class ShoppingItem {
     var createdAt: Date
     var purchasedAt: Date?
 
+    /// Время локального напоминания «купить». Nil = напоминания нет.
+    var reminderAt: Date?
+
     init(
         name: String,
         weight: Double? = nil,
@@ -127,6 +130,7 @@ struct DeletedSnapshot {
     let isPurchased: Bool
     let createdAt: Date
     let purchasedAt: Date?
+    let reminderAt: Date?
 
     static func from(_ item: ShoppingItem) -> DeletedSnapshot {
         DeletedSnapshot(
@@ -137,7 +141,8 @@ struct DeletedSnapshot {
             price: item.price,
             isPurchased: item.isPurchased,
             createdAt: item.createdAt,
-            purchasedAt: item.purchasedAt
+            purchasedAt: item.purchasedAt,
+            reminderAt: item.reminderAt
         )
     }
 
@@ -152,6 +157,7 @@ struct DeletedSnapshot {
         item.isPurchased = isPurchased
         item.createdAt = createdAt
         item.purchasedAt = purchasedAt
+        item.reminderAt = reminderAt
         return item
     }
 }
