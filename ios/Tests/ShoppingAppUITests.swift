@@ -295,7 +295,9 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(paywallBuy.waitForExistence(timeout: 8), "paywallBuy missing")
         XCTAssertTrue(app.buttons["paywallRestore"].exists, "paywallRestore missing")
         let buyLabel = paywallBuy.label
-        let dbg = XCTAttachment(string: "sk_created=\(sk != nil) buy_label='\(buyLabel)'")
+        let errEl = app.staticTexts["paywallErr"]
+        let errTxt = errEl.waitForExistence(timeout: 3) ? errEl.label : "no-err-label"
+        let dbg = XCTAttachment(string: "sk_created=\(sk != nil) buy_label='\(buyLabel)' app_err='\(errTxt)'")
         dbg.name = "paywall-debug"
         dbg.lifetime = .keepAlways
         add(dbg)

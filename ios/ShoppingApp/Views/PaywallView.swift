@@ -50,6 +50,13 @@ struct PaywallView: View {
                         }
                         .font(.footnote)
                         .accessibilityIdentifier("paywallRestore")
+
+                        if purchase.product == nil {
+                            Text("load: " + (purchase.lastLoadError ?? "no products"))
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .accessibilityIdentifier("paywallErr")
+                        }
                     }
                 }
                 .padding()

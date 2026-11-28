@@ -10,6 +10,8 @@ final class PurchaseManager: ObservableObject {
     @Published private(set) var product: Product?
     @Published private(set) var isPro = false
     @Published private(set) var busy = false
+    /// последняя ошибка загрузки каталога (для диагностики в UI-тестах)
+    @Published private(set) var lastLoadError: String?
 
     private var updatesTask: Task<Void, Never>?
 
@@ -24,7 +26,12 @@ final class PurchaseManager: ObservableObject {
     deinit { updatesTask?.cancel() }
 
     func load() async {
-        product = try? await Product.products(for: [Self.proID]).first
+        do {
+            product = try await Product.products(for: [Self.proID]).first
+            lastLoadError = nil
+        } catch {
+            lastLoadError = String(describing: error)
+        }
     }
 
     func refreshEntitlements() async {

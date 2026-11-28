@@ -56,7 +56,7 @@ targets:
     platform: iOS
     sources:
       - ios/Tests
-      - path: Support/Store.storekit
+      - path: Store.storekit
         buildPhase: resources
     dependencies:
       - target: ShoppingApp
@@ -73,7 +73,7 @@ schemes:
         ShoppingAppUITests: [test]
     run:
       config: Debug
-      storeKitConfiguration: Support/Store.storekit
+      storeKitConfiguration: Store.storekit
     test:
       targets:
         - name: ShoppingAppUITests
