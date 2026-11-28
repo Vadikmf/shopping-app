@@ -16,6 +16,29 @@ jobs:
       - name: Generate Xcode project
         run: xcodegen generate
 
+      - name: Attach StoreKit config to TestAction
+        # xcodegen умеет storeKitConfiguration только для Run-действия; UI-тесты
+        # запускают приложение через TestAction, поэтому Xcode-элемент
+        # StoreKitConfigurationFileReference вписываем в сгенерированный xcscheme
+        # руками (путь relative к .xcodeproj, как это делает сам Xcode).
+        run: |
+          python3 - <<'PY'
+          p = "ShoppingApp.xcodeproj/xcshareddata/xcschemes/ShoppingApp.xcscheme"
+          s = open(p, encoding="utf-8").read()
+          if "StoreKitConfigurationFileReference" not in s:
+              # элемент пишется сразу после </Testables>; identifier — относительно
+              # .xcodeproj (путь как у xcodegen: ../../ = корень репозитория)
+              import re
+              m = re.search(r'</Testables>', s)
+              assert m, "no </Testables> in scheme"
+              elem = ('\n            <StoreKitConfigurationFileReference\n'
+                      '               identifier = "../../Support/Store.storekit">\n'
+                      '            </StoreKitConfigurationFileReference>')
+              s = s[:m.end()] + elem + s[m.end():]
+              open(p, "w", encoding="utf-8").write(s)
+          print(open(p, encoding="utf-8").read().count("StoreKitConfigurationFileReference"), "refs")
+          PY
+
       - name: Build for iOS Simulator (compile check)
         run: |
           xcodebuild -project ShoppingApp.xcodeproj -scheme ShoppingApp \

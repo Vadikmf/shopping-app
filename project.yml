@@ -72,9 +72,9 @@ schemes:
         ShoppingApp: all
         ShoppingAppUITests: [test]
     test:
-      gatherCoverageData: false
-      configFiles:
-        storeConfiguration: Support/Store.storekit
+      # NB: storeKitConfiguration в xcodegen поддерживается только для run;
+      # для TestAction xcscheme дописывается шагом CI (Attach StoreKit config).
+      config: Debug
       targets:
         - name: ShoppingAppUITests
           parallelizable: false
