@@ -38,10 +38,11 @@ final class ShoppingAppUITests: XCTestCase {
             return
         }
         let e = element.firstMatch
-        // Низ длинной формы: элемент существует, но под сгибом — AX-тап
-        // уходит в молоко. Скроллим, пока не станет hittable.
+        // Низ длинной формы: элемент может «стать hittable» прямо над самой
+        // кромкой окна (в зоне Home Indicator) — тап туда система глотает.
+        // Докручиваем, пока нижний край элемента не поднимется на 50 pt от низа.
         var scrolled = 0
-        while !e.isHittable && scrolled < 4 {
+        while e.exists && e.frame.maxY > app.frame.maxY - 40 && scrolled < 3 {
             app.swipeUp()
             scrolled += 1
         }
