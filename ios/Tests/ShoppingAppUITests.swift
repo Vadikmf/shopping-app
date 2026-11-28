@@ -94,6 +94,12 @@ final class ShoppingAppUITests: XCTestCase {
         return st.exists ? st : app.buttons[text]
     }
 
+    /// Пункты контекстного Menu в toolbar — это Buttons без identifier,
+    /// ищутся строго по label.
+    private func buttonByLabel(_ label: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
     func testShoppingFlow() throws {
         XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15))
         shot("01-empty-list")
@@ -162,12 +168,13 @@ final class ShoppingAppUITests: XCTestCase {
 
         // ── сортировка по цене, затем по названию
         tapAt(app.buttons["sortMenu"], "sortMenu")
-        let byPrice = app.staticTexts["По цене"].firstMatch
+        let byPrice = buttonByLabel("По цене")
         if !byPrice.waitForExistence(timeout: 3) { dump("hierarchy-sortmenu") }
         byPrice.tap()
         shot("08-sort-price")
+        sleep(1)
         tapAt(app.buttons["sortMenu"], "sortMenu")
-        tap(app.staticTexts["По названию"], "sort-name")
+        tap(buttonByLabel("По названию"), "sort-name")
         shot("09-sort-name")
 
         // ── поиск: остаётся только «Хлеб»
@@ -187,7 +194,7 @@ final class ShoppingAppUITests: XCTestCase {
 
         // ── вернуть сортировку по дате и отметить Молоко купленным
         tapAt(app.buttons["sortMenu"], "sortMenu")
-        tap(app.staticTexts["По дате добавления"], "sort-date")
+        tap(buttonByLabel("По дате добавления"), "sort-date")
         tap(app.buttons["toggle"], "toggle-Молоко")
         XCTAssertFalse(app.staticTexts["Молоко"].waitForExistence(timeout: 3))
         shot("11-buy-tab")
