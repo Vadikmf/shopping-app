@@ -75,7 +75,13 @@ schemes:
       config: Debug
       storeKitConfiguration: Store.storekit
     test:
+      testPlans:
+        - path: UITests.xctestplan
+          default: true
       targets:
         - name: ShoppingAppUITests
           parallelizable: false
           randomizeOrder: false
+
+fileGroups:
+  - UITests.xctestplan

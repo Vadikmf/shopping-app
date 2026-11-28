@@ -66,6 +66,7 @@ jobs:
             -project ShoppingApp.xcodeproj -scheme ShoppingApp \
             -destination "platform=iOS Simulator,name=iPhone 16,OS=${{ steps.runtime.outputs.ios }}" \
             -only-testing:ShoppingAppUITests/ShoppingAppUITests/testShoppingFlow \
+            -testPlan UITests \
             -resultBundlePath test.xcresult \
             CODE_SIGNING_ALLOWED=NO
 
@@ -77,6 +78,7 @@ jobs:
             -project ShoppingApp.xcodeproj -scheme ShoppingApp \
             -destination "platform=iOS Simulator,name=iPhone 16 Pro Max,OS=${{ steps.runtime.outputs.ios }}" \
             -only-testing:ShoppingAppUITests/ShoppingAppUITests/testStoreScreenshots \
+            -testPlan UITests \
             -resultBundlePath store.xcresult \
             CODE_SIGNING_ALLOWED=NO
 
