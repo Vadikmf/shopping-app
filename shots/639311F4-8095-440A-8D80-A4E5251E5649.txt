@@ -1,4 +1,0 @@
-Query chain:
- →Find: Target Application 'com.example.ShoppingApp'
-  ↪︎Find: Descendants matching type TextField
-    ↪︎Find: Elements matching predicate '"weightField" IN identifiers'

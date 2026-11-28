@@ -82,6 +82,9 @@ struct ContentView: View {
             .sheet(isPresented: $showingAdd) {
                 AddItemView()
             }
+            .sheet(item: $editingItem) { item in
+                EditItemView(item: item)
+            }
         }
     }
 
