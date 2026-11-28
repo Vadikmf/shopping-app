@@ -71,7 +71,9 @@ jobs:
         if: always()
         continue-on-error: true
         run: |
-          python3 -m pip install --quiet pillow
+          python3 -c "import PIL" 2>/dev/null \
+            || python3 -m pip install --quiet --break-system-packages pillow \
+            || python3 -m pip install --quiet pillow
           python3 scripts/make_store_screenshots.py store_att store_final
 
       - name: Upload screenshots
