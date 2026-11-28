@@ -257,6 +257,8 @@ final class ShoppingAppUITests: XCTestCase {
                       "Яйца missing before reminder")
         tap(app.staticTexts["Яйца"], "row-Яйца")
         ensureReminderOn()
+        XCTAssertTrue(app.switches["geoToggle"].waitForExistence(timeout: 5),
+                      "geoToggle missing")
         shot("16-reminder")
         tap(app.buttons["save"], "save-reminder")
         XCTAssertTrue(app.staticTexts["Яйца"].waitForExistence(timeout: 5),

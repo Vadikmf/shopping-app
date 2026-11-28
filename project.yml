@@ -22,6 +22,7 @@ targets:
         CFBundleDisplayName: Покупки
         CFBundleIconName: AppIcon
         UILaunchScreen: {}
+        NSLocationWhenInUseUsageDescription: "Геозона магазина: напомнить о покупках при приближении к магазину."
     settings:
       base:
         SWIFT_VERSION: "5.9"

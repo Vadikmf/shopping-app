@@ -16,6 +16,7 @@ struct AddItemView: View {
     @State private var price = ""
     @State private var hasReminder = false
     @State private var reminderDate = Date().addingTimeInterval(3600)
+    @State private var geoReminder = false
 
     var body: some View {
         NavigationStack {
@@ -97,6 +98,16 @@ struct AddItemView: View {
                         )
                         .accessibilityIdentifier("reminderDate")
                     }
+                    Toggle("Рядом с магазином", isOn: $geoReminder)
+                        .accessibilityIdentifier("geoToggle")
+                        .onChange(of: geoReminder) { _, on in
+                            if on {
+                                StoreLocation.enableDemo()
+                                LocationAccess.request()
+                            } else {
+                                StoreLocation.disable()
+                            }
+                        }
                 }
             }
             .navigationTitle("Новая позиция")
@@ -143,6 +154,9 @@ struct AddItemView: View {
         try? context.save()
         if hasReminder {
             Reminders.schedule(name: trimmed, at: reminderDate)
+        }
+        if geoReminder {
+            Reminders.scheduleGeo(name: trimmed)
         }
         ListSync.sync(context: context)
         dismiss()

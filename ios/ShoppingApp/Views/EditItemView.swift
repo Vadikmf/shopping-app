@@ -19,6 +19,7 @@ struct EditItemView: View {
     @State private var price = ""
     @State private var hasReminder = false
     @State private var reminderDate = Date().addingTimeInterval(3600)
+    @State private var geoReminder = false
 
     init(item: ShoppingItem, onDeleted: ((DeletedSnapshot) -> Void)? = nil) {
         self.item = item
@@ -32,6 +33,7 @@ struct EditItemView: View {
         _price = State(initialValue: item.price.map(ShoppingItem.formatNumber) ?? "")
         _hasReminder = State(initialValue: item.reminderAt != nil)
         _reminderDate = State(initialValue: item.reminderAt ?? Date().addingTimeInterval(3600))
+        _geoReminder = State(initialValue: StoreLocation.enabled)
     }
 
     var body: some View {
@@ -114,6 +116,16 @@ struct EditItemView: View {
                         )
                         .accessibilityIdentifier("reminderDate")
                     }
+                    Toggle("Рядом с магазином", isOn: $geoReminder)
+                        .accessibilityIdentifier("geoToggle")
+                        .onChange(of: geoReminder) { _, on in
+                            if on {
+                                StoreLocation.enableDemo()
+                                LocationAccess.request()
+                            } else {
+                                StoreLocation.disable()
+                            }
+                        }
                 }
 
                 Section {
@@ -153,6 +165,9 @@ struct EditItemView: View {
         Reminders.cancel(name: item.name)
         if hasReminder {
             Reminders.schedule(name: item.name, at: reminderDate)
+        }
+        if geoReminder {
+            Reminders.scheduleGeo(name: item.name)
         }
         ListSync.sync(context: context)
         return true

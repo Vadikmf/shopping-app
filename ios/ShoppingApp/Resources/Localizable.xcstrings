@@ -429,6 +429,17 @@
         }
       }
     },
+    "Рядом с магазином": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Near the store"
+          }
+        }
+      }
+    },
     "Сортировка": {
       "localizations": {
         "en": {
@@ -506,6 +517,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Price — optional"
+          }
+        }
+      }
+    },
+    "вы рядом с магазином": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "you're near the store"
           }
         }
       }
