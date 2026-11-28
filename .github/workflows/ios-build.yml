@@ -48,12 +48,23 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build
 
+      - name: Pick simulator runtime
+        id: runtime
+        run: |
+          xcodebuild -version
+          # StoreKit Testing сломан в xcodebuild test на рантаймах симулятора
+          # iOS 26.x (Apple FB22237318: конфиг из схемы не доходит до storekitd).
+          # Берём максимальный iOS 18.x.
+          OS=$(xcrun simctl list runtimes | grep -oE '^iOS 18\.[0-9]+(\.[0-9]+)?' | sort -V | tail -1 | cut -d' ' -f2)
+          echo "ios=$OS" >> "$GITHUB_OUTPUT"
+          echo "pinned simulator runtime: iOS $OS"
+
       - name: UI test (flow + paywall, iPhone 16)
         run: |
           rm -rf test.xcresult
           xcodebuild test \
             -project ShoppingApp.xcodeproj -scheme ShoppingApp \
-            -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
+            -destination "platform=iOS Simulator,name=iPhone 16,OS=${{ steps.runtime.outputs.ios }}" \
             -only-testing:ShoppingAppUITests/ShoppingAppUITests/testShoppingFlow \
             -resultBundlePath test.xcresult \
             CODE_SIGNING_ALLOWED=NO
@@ -64,7 +75,7 @@ jobs:
           rm -rf store.xcresult
           xcodebuild test \
             -project ShoppingApp.xcodeproj -scheme ShoppingApp \
-            -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max,OS=latest' \
+            -destination "platform=iOS Simulator,name=iPhone 16 Pro Max,OS=${{ steps.runtime.outputs.ios }}" \
             -only-testing:ShoppingAppUITests/ShoppingAppUITests/testStoreScreenshots \
             -resultBundlePath store.xcresult \
             CODE_SIGNING_ALLOWED=NO
