@@ -37,7 +37,7 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         let f = row.frame
         app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
-           .withOffsetTranslation(CGVector(dx: f.maxX + 60, dy: f.midY))
+           .withOffset(CGVector(dx: f.maxX + 60, dy: f.midY))
            .tap()
         // Даум дерева элементов на случай, если снова не переключилось.
         if !app.textFields["weightField"].waitForExistence(timeout: 3) {
