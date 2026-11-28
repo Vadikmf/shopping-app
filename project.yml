@@ -71,10 +71,10 @@ schemes:
       targets:
         ShoppingApp: all
         ShoppingAppUITests: [test]
-    test:
-      # NB: storeKitConfiguration в xcodegen поддерживается только для run;
-      # для TestAction xcscheme дописывается шагом CI (Attach StoreKit config).
+    run:
       config: Debug
+      storeKitConfiguration: Support/Store.storekit
+    test:
       targets:
         - name: ShoppingAppUITests
           parallelizable: false
