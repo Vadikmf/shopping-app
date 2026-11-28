@@ -283,24 +283,25 @@ final class ShoppingAppUITests: XCTestCase {
         shot("17-live-activity")
 
         // ── Pro paywall (StoreKit Testing через Store.storekit).
-        // В CI-симуляторе нет sandbox-аккаунта Apple: SKTestSession подсовывает
-        // конфигурацию прогону и подавляет системные диалоги (disableDialogs),
-        // а покупка идёт РЕАЛЬНЫМ тапом по кнопке — Product.purchase() из
-        // приложения проходит автоматически. (Programmatic buyProduct(...)
-        // из SKTestSession на iOS 26 симе падает: SKTestErrorDomain Code=1.)
+        // В CI-симуляторе нет sandbox-аккаунта Apple: SKTestSession подавляет
+        // системные диалоги (disableDialogs), покупка — РЕАЛЬНЫЙ тап по кнопке,
+        // Product.purchase() проходит автоматически.
+        // ВАЖНО: не перезапускать app из XCUITest — relaunch теряет StoreKit-
+        // конфигурацию, которую вхэнджил xcodebuild (кнопка без цены, product == nil).
+        // Programmatic buyProduct(...) тоже мёртв: SKTestErrorDomain Code=1.
         let sk = try? SKTestSession(configurationFileNamed: "Store")
         sk?.disableDialogs = true
-        if sk != nil {
-            // конфигурация действует только для процесса, запущенного после
-            app.terminate()
-            app.launch()
-            XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15),
-                          "relaunch after SKTestSession failed")
-        }
         tapAt(app.buttons["proButton"], "proButton")
         let paywallBuy = app.buttons["paywallBuy"]
         XCTAssertTrue(paywallBuy.waitForExistence(timeout: 8), "paywallBuy missing")
         XCTAssertTrue(app.buttons["paywallRestore"].exists, "paywallRestore missing")
+        let buyLabel = paywallBuy.label
+        let dbg = XCTAttachment(string: "sk_created=\(sk != nil) buy_label='\(buyLabel)'")
+        dbg.name = "paywall-debug"
+        dbg.lifetime = .keepAlways
+        add(dbg)
+        XCTAssertFalse(buyLabel.contains("Оформить"),
+                       "no price on buy button — StoreKit config missing (label='\(buyLabel)')")
         shot("18-paywall")
         tapAt(paywallBuy, "paywallBuy")
         XCTAssertTrue(app.staticTexts["proActive"].waitForExistence(timeout: 20),
