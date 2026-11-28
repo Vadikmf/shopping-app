@@ -6,20 +6,20 @@ import XCTest
 final class ShoppingAppUITests: XCTestCase {
 
     private var app: XCUIApplication!
-    private var shotDir: String = FileManager.default.temporaryDirectory.path
 
     override func setUpWithError() throws {
         continueAfterFailure = true
-        shotDir = ProcessInfo.processInfo.environment["SHOT_DIR"]
-            ?? FileManager.default.temporaryDirectory.path
         app = XCUIApplication()
         app.launch()
     }
 
+    /// Скриншот как XCTAttachment (keepAlways) — затем извлекается
+    /// из .xcresult через `xcrun xcresulttool exportAttachments`.
     private func shot(_ name: String) {
-        let data = XCUIScreen.main.screenshot().pngRepresentation
-        let url = URL(fileURLWithPath: shotDir).appendingPathComponent(name + ".png")
-        try? data.write(to: url)
+        let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        attachment.name = name
+        attachment.lifeTime = .keepAlways
+        add(attachment)
     }
 
     func testShoppingFlow() throws {
@@ -31,11 +31,14 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
         shot("02-add-form")
 
-        app.textFields["nameField"].tap()
-        app.textFields["nameField"].typeText("Milk")
+        // Switch тапается до открытия клавиатуры: иначе первый тап
+        // уходит на закрытие клавиатуры.
         app.switches["weightToggle"].tap()
+        XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
         app.textFields["weightField"].tap()
         app.textFields["weightField"].typeText("1")
+        app.textFields["nameField"].tap()
+        app.textFields["nameField"].typeText("Milk")
         app.textFields["priceField"].tap()
         app.textFields["priceField"].typeText("89")
         shot("03-add-filled")
