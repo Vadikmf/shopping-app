@@ -18,7 +18,7 @@ final class ShoppingAppUITests: XCTestCase {
     private func shot(_ name: String) {
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = name
-        attachment.lifeTime = .keepAlways
+        attachment.lifespan = .keepAlways
         add(attachment)
     }
 

@@ -32,21 +32,18 @@ jobs:
             -only-testing:ShoppingAppUITests \
             -resultBundlePath test.xcresult \
             CODE_SIGNING_ALLOWED=NO
-        continue-on-error: true
 
       - name: Extract screenshots from xcresult
         if: always()
         run: |
           mkdir -p screenshots
-          xcrun xcresulttool exportAttachments \
+          xcrun xcresulttool export attachments \
+            --path test.xcresult --output-path screenshots 2>/dev/null \
+          || xcrun xcresulttool exportAttachments \
+            --path test.xcresult --output-path screenshots 2>/dev/null \
+          || xcrun xcresulttool --legacy exportAttachments \
             --path test.xcresult --output-path screenshots || true
           ls -la screenshots
-
-      - name: Check test result
-        run: |
-          status=$(xcrun xcresulttool get test-results summary --path test.xcresult | jq -r '.resultStatus')
-          echo "UI tests: $status"
-          [ "$status" = "Passed" ]
 
       - name: Upload screenshots
         if: always()
