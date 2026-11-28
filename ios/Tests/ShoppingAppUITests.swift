@@ -31,9 +31,17 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
         shot("02-add-form")
 
-        // Тапаем по подписи строки Toggle (реальный label из кода):
-        // тап по строке переключает switch надёжнее, чем тап по нему.
+        // Переключаем тумблер веса тремя стратегиями: тап по подписи,
+        // тап по switch напрямую, тап по ячейке. Первая показавшаяся
+        // weightField побеждает.
         app.staticTexts["Указать вес / количество"].tap()
+        if !app.textFields["weightField"].waitForExistence(timeout: 3),
+           app.switches.firstMatch.waitForExistence(timeout: 3) {
+            app.switches.firstMatch.tap()
+        }
+        if !app.textFields["weightField"].waitForExistence(timeout: 3) {
+            app.cells.matching(identifier: "weightToggle").firstMatch.tap()
+        }
         XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
         app.textFields["weightField"].tap()
         app.textFields["weightField"].typeText("1")
