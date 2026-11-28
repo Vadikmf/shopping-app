@@ -63,6 +63,37 @@ final class ShoppingAppUITests: XCTestCase {
         XCTFail("weight toggle did not turn on")
     }
 
+    /// Toolbar-элементы (sortMenu) иногда падают на «scroll to visible» —
+    /// жмём по координатам центра элемента, минуя AX-скролл.
+    private func tapAt(_ element: XCUIElement, _ label: String) {
+        let e = element.firstMatch
+        guard e.waitForExistence(timeout: 5) else {
+            dump("hierarchy-missing-\(label)")
+            XCTFail("element not found: \(label)")
+            return
+        }
+        let f = e.frame
+        guard f.width > 0, f.height > 0 else {
+            dump("hierarchy-bad-frame-\(label)")
+            XCTFail("zero frame: \(label)")
+            return
+        }
+        let wf = app.windows.firstMatch.frame
+        let W = wf.width > 0 ? wf.width : 393.0
+        let H = wf.height > 0 ? wf.height : 852.0
+        app.coordinate(withNormalizedOffset: CGVector(dx: f.midX / W, dy: f.midY / H)).tap()
+    }
+
+    /// Popup-кнопка Picker'а: её label = «<заголовок>, <значение>».
+    private func pickerButton(startingWith title: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH[c] %@", title)).firstMatch
+    }
+
+    private func pickerItem(_ text: String) -> XCUIElement {
+        let st = app.staticTexts[text]
+        return st.exists ? st : app.buttons[text]
+    }
+
     func testShoppingFlow() throws {
         XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15))
         shot("01-empty-list")
@@ -110,27 +141,19 @@ final class ShoppingAppUITests: XCTestCase {
         tap(app.buttons["add"], "add")
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
         ensureWeightVisible()
-        tap(app.buttons["Единица"], "unit-picker")
-        tap(app.staticTexts["шт"], "menu-шт")
-        XCTAssertTrue(app.staticTexts["1"].waitForExistence(timeout: 3),
-                      "stepper value not shown")
+        tap(pickerButton(startingWith: "Единица"), "unit-picker")
+        tap(pickerItem("шт"), "menu-шт")
+        XCTAssertTrue(app.staticTexts["qtyValue"].waitForExistence(timeout: 5),
+                      "stepper row not shown")
+        XCTAssertEqual(app.staticTexts["qtyValue"].label, "1")
         shot("06-stepper-count")
-        dump("hierarchy-stepper")
+        tap(app.buttons["qtyPlus"], "qtyPlus")
+        tap(app.buttons["qtyPlus"], "qtyPlus")
+        XCTAssertEqual(app.staticTexts["qtyValue"].label, "3", "qtyPlus taps failed")
+        tap(app.buttons["qtyMinus"], "qtyMinus")
+        XCTAssertEqual(app.staticTexts["qtyValue"].label, "2", "qtyMinus tap failed")
         tap(app.textFields["nameField"], "nameField")
         app.textFields["nameField"].typeText("Яйца")
-        let stepper = app.steppers["qtyStepper"]
-        if stepper.waitForExistence(timeout: 3) {
-            stepper.buttons.allElementsBoundByIndex.last?.tap()   // «+»: 1 → 2
-        } else {
-            let inc = app.buttons.matching(
-                NSPredicate(format: "label CONTAINS[c] 'increment'")
-            ).firstMatch
-            if inc.waitForExistence(timeout: 3) {
-                inc.tap()
-            } else {
-                dump("hierarchy-no-stepper")
-            }
-        }
         tap(app.buttons["save"], "save")
         XCTAssertTrue(app.staticTexts["Яйца"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["2 шт"].waitForExistence(timeout: 5),
@@ -138,12 +161,12 @@ final class ShoppingAppUITests: XCTestCase {
         shot("07-three-items")
 
         // ── сортировка по цене, затем по названию
-        tap(app.buttons["sortMenu"], "sortMenu")
+        tapAt(app.buttons["sortMenu"], "sortMenu")
         let byPrice = app.staticTexts["По цене"].firstMatch
         if !byPrice.waitForExistence(timeout: 3) { dump("hierarchy-sortmenu") }
         byPrice.tap()
         shot("08-sort-price")
-        tap(app.buttons["sortMenu"], "sortMenu")
+        tapAt(app.buttons["sortMenu"], "sortMenu")
         tap(app.staticTexts["По названию"], "sort-name")
         shot("09-sort-name")
 
@@ -163,7 +186,7 @@ final class ShoppingAppUITests: XCTestCase {
                       "search clear failed")
 
         // ── вернуть сортировку по дате и отметить Молоко купленным
-        tap(app.buttons["sortMenu"], "sortMenu")
+        tapAt(app.buttons["sortMenu"], "sortMenu")
         tap(app.staticTexts["По дате добавления"], "sort-date")
         tap(app.buttons["toggle"], "toggle-Молоко")
         XCTAssertFalse(app.staticTexts["Молоко"].waitForExistence(timeout: 3))

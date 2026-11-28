@@ -46,11 +46,27 @@ struct EditItemView: View {
                             HStack {
                                 Text("Количество")
                                 Spacer()
+                                Button {
+                                    if qty > 1 { qty -= 1 }
+                                } label: {
+                                    Image(systemName: "minus.circle.fill")
+                                        .font(.title3)
+                                }
+                                .buttonStyle(.borderless)
+                                .disabled(qty <= 1)
+                                .accessibilityIdentifier("qtyMinus")
                                 Text("\(qty)")
-                                    .foregroundStyle(.secondary)
-                                Stepper("", value: $qty, in: 1...999)
-                                    .labelsHidden()
-                                    .accessibilityIdentifier("qtyStepper")
+                                    .font(.body.monospacedDigit())
+                                    .frame(minWidth: 34, alignment: .center)
+                                    .accessibilityIdentifier("qtyValue")
+                                Button {
+                                    qty += 1
+                                } label: {
+                                    Image(systemName: "plus.circle.fill")
+                                        .font(.title3)
+                                }
+                                .buttonStyle(.borderless)
+                                .accessibilityIdentifier("qtyPlus")
                             }
                         } else {
                             TextField("Например: 1,2", text: $weight)
