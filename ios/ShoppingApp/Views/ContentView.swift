@@ -242,7 +242,7 @@ struct ContentView: View {
             Task {
                 _ = try? await Activity<ShopActivityAttributes>.request(
                     attributes: ShopActivityAttributes(title: "Покупки"),
-                    initialContentState: state,
+                    contentState: state,
                     pushType: nil)
                 await MainActor.run { liveStarted = true }
             }
