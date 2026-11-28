@@ -78,9 +78,12 @@ final class ShoppingAppUITests: XCTestCase {
             XCTFail("zero frame: \(label)")
             return
         }
-        let wf = app.windows.firstMatch.frame
-        let W = wf.width > 0 ? wf.width : 393.0
-        let H = wf.height > 0 ? wf.height : 852.0
+        // Окно клавиатуры — тоже окно; брать наибольшее по площади.
+        let frames = app.windows.allElementsBoundByIndex.map(\.frame)
+        let wf = frames.filter { $0.width > 200 && $0.height > 400 }.first
+            ?? CGRect(x: 0, y: 0, width: 393, height: 852)
+        let W = wf.width
+        let H = wf.height
         app.coordinate(withNormalizedOffset: CGVector(dx: f.midX / W, dy: f.midY / H)).tap()
     }
 
@@ -188,9 +191,11 @@ final class ShoppingAppUITests: XCTestCase {
         // очистка поиска (кнопка «Clear text» внутри поля)
         let clearBtn = app.searchFields.firstMatch.buttons.firstMatch
         if clearBtn.waitForExistence(timeout: 3) { clearBtn.tap() }
-        // закрыть клавиатуру: тап по пустой области под списком,
-        // иначе toolbar с sortMenu «уезжает» и тапы по таб-бару падают
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.52)).tap()
+        // закрыть поиск: «Отменить» снимает фокус, убирает клавиатуру и
+        // возвращает toolbar-кнопки «+» и сортировку (пока поиск в фокусе
+        // их нет в иерархии)
+        let cancelSearch = app.buttons["Отменить"]
+        if cancelSearch.waitForExistence(timeout: 3) { cancelSearch.tap() }
         sleep(1)
         XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
                       "search clear failed")
