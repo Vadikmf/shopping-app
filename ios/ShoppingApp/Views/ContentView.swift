@@ -20,6 +20,10 @@ struct ContentView: View {
 
     @State private var showingAdd = false
     @State private var editingItem: ShoppingItem?
+    @State private var searchText = ""
+    @State private var deletedSnapshot: DeletedSnapshot?
+    @State private var undoToken = 0
+    @AppStorage("sortKey") private var sortKey = "date"
 
     var body: some View {
         TabView {
@@ -35,7 +39,40 @@ struct ContentView: View {
             AddItemView()
         }
         .sheet(item: $editingItem) { item in
-            EditItemView(item: item)
+            EditItemView(item: item, onDeleted: { snapshot in
+                deletedSnapshot = snapshot
+                undoToken += 1
+            })
+        }
+        .overlay(alignment: .bottom) { undoToast }
+        .task(id: undoToken) {
+            //Snackbar живёт 6 секунд, потом исчезает.
+            guard undoToken > 0 else { return }
+            try? await Task.sleep(for: .seconds(6))
+            if !Task.isCancelled { deletedSnapshot = nil }
+        }
+    }
+
+    /// Сниackbar «Позиция удалена» с кнопкой «Отменить».
+    @ViewBuilder
+    private var undoToast: some View {
+        if let snapshot = deletedSnapshot {
+            HStack(spacing: 10) {
+                Text("Позиция удалена")
+                Button("Отменить") {
+                    deletedSnapshot = nil
+                    context.insert(snapshot.restore())
+                    try? context.save()
+                }
+                .buttonStyle(.borderless)
+                .accessibilityIdentifier("undoButton")
+            }
+            .font(.footnote)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 11)
+            .background(.regularMaterial, in: Capsule())
+            .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
+            .padding(.bottom, 76)
         }
     }
 
@@ -44,7 +81,7 @@ struct ContentView: View {
         NavigationStack {
             List {
                 Section {
-                    ForEach(toBuy) { item in
+                    ForEach(displayBuy) { item in
                         ItemRowView(
                             item: item,
                             onToggle: { toggle(item) },
@@ -55,7 +92,7 @@ struct ContentView: View {
                                     .tint(.green)
                             }
                     }
-                    if toBuy.isEmpty {
+                    if displayBuy.isEmpty {
                         ContentUnavailableView(
                             "Покупать нечего",
                             systemImage: "cart",
@@ -63,13 +100,68 @@ struct ContentView: View {
                         )
                     }
                 } footer: {
-                    if !toBuy.isEmpty {
+                    if !displayBuy.isEmpty {
                         Text("Предполагаемая сумма: \(totalText)")
                     }
                 }
             }
             .navigationTitle("Купить")
-            .toolbar { addButton }
+            .searchable(
+                text: $searchText,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Поиск"
+            )
+            .toolbar {
+                addButton
+                ToolbarItem(placement: .primaryAction) { sortMenu }
+            }
+        }
+    }
+
+    /// Меню порядка сортировки списка «Купить».
+    private var sortMenu: some View {
+        Menu {
+            Picker("Сортировка", selection: $sortKey) {
+                Text("По дате добавления").tag("date")
+                Text("По цене").tag("price")
+                Text("По категории").tag("category")
+                Text("По названию").tag("name")
+            }
+            .pickerStyle(.inline)
+        } label: {
+            Image(systemName: "arrow.up.arrow.down")
+        }
+        .accessibilityIdentifier("sortMenu")
+    }
+
+    /// Список «Купить» с учётом поиска и выбранной сортировки.
+    private var displayBuy: [ShoppingItem] {
+        let query = searchText.trimmingCharacters(in: .whitespaces)
+        let base = query.isEmpty
+            ? toBuy
+            : toBuy.filter { $0.name.localizedCaseInsensitiveContains(query) }
+        switch sortKey {
+        case "price":
+            return base.sorted { a, b in
+                switch (a.price, b.price) {
+                case let (x?, y?): return x < y
+                case (_?, nil): return true
+                case (nil, _?): return false
+                default: return a.createdAt < b.createdAt
+                }
+            }
+        case "category":
+            return base.sorted { a, b in
+                a.categoryOrder == b.categoryOrder
+                    ? a.createdAt < b.createdAt
+                    : a.categoryOrder < b.categoryOrder
+            }
+        case "name":
+            return base.sorted {
+                $0.name.localizedStandardCompare($1.name) == .orderedAscending
+            }
+        default:
+            return base
         }
     }
 
@@ -122,7 +214,7 @@ struct ContentView: View {
 
     /// Сумма только тех позиций «Купить», у которых указана цена.
     private var totalText: String {
-        let total = toBuy.reduce(0) { $0 + ($1.price ?? 0) }
+        let total = displayBuy.reduce(0) { $0 + ($1.price ?? 0) }
         return total.currencyText ?? "—"
     }
 }

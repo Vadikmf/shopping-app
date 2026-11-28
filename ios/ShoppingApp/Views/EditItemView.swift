@@ -5,22 +5,28 @@ import SwiftData
 /// плюс удаление. Открывается тапом по строке списка.
 struct EditItemView: View {
     let item: ShoppingItem
+    private var onDeleted: ((DeletedSnapshot) -> Void)?
 
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
+    @Environment(\.dismiss) private var dismiss
 
     @State private var name = ""
     @State private var weight = ""
+    @State private var qty = 1
     @State private var unit: Unit = .kilogram
     @State private var hasWeight = false
+    @State private var category = ItemCategory.none.rawValue
     @State private var price = ""
 
-    init(item: ShoppingItem) {
+    init(item: ShoppingItem, onDeleted: ((DeletedSnapshot) -> Void)? = nil) {
         self.item = item
+        self.onDeleted = onDeleted
         _name = State(initialValue: item.name)
         _weight = State(initialValue: item.weight.map(ShoppingItem.formatNumber) ?? "")
+        _qty = State(initialValue: item.weight.map { max(1, Int($0)) } ?? 1)
         _unit = State(initialValue: item.unit ?? .kilogram)
         _hasWeight = State(initialValue: item.weight != nil)
+        _category = State(initialValue: item.category)
         _price = State(initialValue: item.price.map(ShoppingItem.formatNumber) ?? "")
     }
 
@@ -36,17 +42,37 @@ struct EditItemView: View {
                     Toggle("Указать вес / количество", isOn: $hasWeight.animation())
                         .accessibilityIdentifier("weightToggle")
                     if hasWeight {
-                        TextField("Например: 1,2", text: $weight)
-                            .keyboardType(.decimalPad)
-                            .accessibilityIdentifier("weightField")
+                        if unit.isCount {
+                            HStack {
+                                Text("Количество")
+                                Spacer()
+                                Text("\(qty)")
+                                    .foregroundStyle(.secondary)
+                                Stepper("", value: $qty, in: 1...999)
+                                    .labelsHidden()
+                                    .accessibilityIdentifier("qtyStepper")
+                            }
+                        } else {
+                            TextField("Например: 1,2", text: $weight)
+                                .keyboardType(.decimalPad)
+                                .accessibilityIdentifier("weightField")
+                        }
                         Picker("Единица", selection: $unit) {
                             ForEach(Unit.allCases, id: \.self) { unit in
-                                Text(unit.rawValue).tag(unit)
+                                Text(LocalizedStringKey(unit.rawValue)).tag(unit)
                             }
                         }
                     }
                 } header: {
                     Text("Вес / количество — необязательно")
+                }
+
+                Section("Категория — необязательно") {
+                    Picker("Категория", selection: $category) {
+                        ForEach(ItemCategory.allCases, id: \.self) { cat in
+                            Text(LocalizedStringKey(cat.key)).tag(cat.rawValue)
+                        }
+                    }
                 }
 
                 Section("Цена — необязательно") {
@@ -57,12 +83,14 @@ struct EditItemView: View {
 
                 Section {
                     Button("Удалить позицию", role: .destructive) { delete() }
+                        .accessibilityIdentifier("deleteButton")
                 }
             }
             .navigationTitle("Редактирование")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Отмена") { dismiss() }
+                        .accessibilityIdentifier("cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Сохранить") { save() }
@@ -79,9 +107,12 @@ struct EditItemView: View {
         let trimmed = name.trimmingCharacters(in: .whitespaces)
         guard !trimmed.isEmpty else { return false }
         item.name = trimmed
-        item.weight = hasWeight ? Self.parseNumber(weight) : nil
+        item.weight = hasWeight
+            ? (unit.isCount ? Double(qty) : Self.parseNumber(weight))
+            : nil
         item.unit = hasWeight ? unit : nil
         item.price = Self.parseNumber(price)
+        item.category = category
         try? context.save()
         return true
     }
@@ -92,8 +123,10 @@ struct EditItemView: View {
     }
 
     private func delete() {
+        let snapshot = DeletedSnapshot.from(item)
         context.delete(item)
         try? context.save()
+        onDeleted?(snapshot)
         dismiss()
     }
 

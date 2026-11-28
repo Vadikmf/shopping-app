@@ -1,8 +1,9 @@
 import XCTest
 
 /// Прогон сценария по реальному приложению в симуляторе со скриншотами
-/// каждого экрана. Скриншоты пишутся в SHOT_DIR (задаётся в CI),
-/// и загружаются как артефакт сборки.
+/// каждого экрана. Скриншоты загружаются как артефакт сборки.
+/// Язык запуска задаётся явно (ru), поэтому селекторы и данные русские;
+/// в конце — тёмная тема и перезапуск в английской локали.
 final class ShoppingAppUITests: XCTestCase {
 
     private var app: XCUIApplication!
@@ -10,6 +11,7 @@ final class ShoppingAppUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = true
         app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
         app.launch()
     }
 
@@ -22,63 +24,168 @@ final class ShoppingAppUITests: XCTestCase {
         add(attachment)
     }
 
+    private func dump(_ name: String) {
+        let d = XCTAttachment(string: app.debugDescription)
+        d.name = name
+        d.lifetime = .keepAlways
+        add(d)
+    }
+
+    private func tap(_ element: XCUIElement, _ label: String) {
+        if element.waitForExistence(timeout: 5) {
+            element.firstMatch.tap()
+        } else {
+            dump("hierarchy-missing-\(label)")
+            XCTFail("element not found: \(label)")
+        }
+    }
+
     func testShoppingFlow() throws {
         XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15))
         shot("01-empty-list")
 
         // ── добавление: Молоко с весом и ценой
-        app.buttons["add"].tap()
+        tap(app.buttons["add"], "add")
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
         shot("02-add-form")
 
-        // Тумблер веса: в дереве симулятора это элемент Switch с
-        // id weightToggle на всю строку (фрейм {{16,315},{361,44}}).
-        // Клавиатура ещё закрыта — тап по элементу переключает его.
-        app.switches["weightToggle"].tap()
-        if !app.textFields["weightField"].waitForExistence(timeout: 3) {
-            let dump = XCTAttachment(string: app.debugDescription)
-            dump.name = "hierarchy-at-weight"
-            add(dump)
-            // запасной вариант: тап по бегунку внутри строки
-            app.switches["weightToggle"].switches.firstMatch.tap()
-        }
+        // Тумблер веса: элемент Switch с id weightToggle на всю строку.
+        tap(app.switches["weightToggle"], "weightToggle")
         XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
-        app.textFields["weightField"].tap()
+        tap(app.textFields["weightField"], "weightField")
         app.textFields["weightField"].typeText("1")
-        app.textFields["nameField"].tap()
-        app.textFields["nameField"].typeText("Milk")
-        app.textFields["priceField"].tap()
+        tap(app.textFields["nameField"], "nameField")
+        app.textFields["nameField"].typeText("Молоко")
+        tap(app.textFields["priceField"], "priceField")
         app.textFields["priceField"].typeText("89")
         shot("03-add-filled")
-        app.buttons["save"].tap()
+        tap(app.buttons["save"], "save")
 
-        // ── добавление: Bread только с ценой (вес не указан)
-        app.buttons["add"].tap()
-        app.textFields["nameField"].tap()
-        app.textFields["nameField"].typeText("Bread")
-        app.textFields["priceField"].tap()
+        // ── добавление: Хлеб только с ценой (вес не указан)
+        tap(app.buttons["add"], "add")
+        XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
+        tap(app.textFields["nameField"], "nameField")
+        app.textFields["nameField"].typeText("Хлеб")
+        tap(app.textFields["priceField"], "priceField")
         app.textFields["priceField"].typeText("55")
-        app.buttons["save"].tap()
+        tap(app.buttons["save"], "save")
 
-        XCTAssertTrue(app.staticTexts["Milk"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Bread"].exists)
+        XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Хлеб"].exists)
         shot("04-two-items")
 
-        // ── отметка «куплено»: Milk уходит с вкладки «Купить»
-        app.buttons["toggle"].firstMatch.tap()
-        XCTAssertFalse(app.staticTexts["Milk"].waitForExistence(timeout: 3))
-        shot("05-buy-tab")
+        // ── повтор «Молоко» = +1, а не дубликат: было 1 кг → стало 2 кг
+        tap(app.buttons["add"], "add")
+        XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
+        tap(app.textFields["nameField"], "nameField")
+        app.textFields["nameField"].typeText("Молоко")
+        tap(app.buttons["save"], "save")
+        XCTAssertTrue(app.staticTexts["2 кг"].waitForExistence(timeout: 5),
+                      "dedup +1 failed")
+        shot("05-dedup-plus-one")
 
-        // ── вторая вкладка «Куплено»
-        app.tabBars.buttons["Куплено"].tap()
-        XCTAssertTrue(app.staticTexts["Milk"].waitForExistence(timeout: 5))
-        shot("06-bought-tab")
+        // ── единица «шт»: количество степпером «− N +» вместо поля веса
+        tap(app.buttons["add"], "add")
+        XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
+        tap(app.switches["weightToggle"], "weightToggle")
+        XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
+        tap(app.buttons["Единица"], "unit-picker")
+        tap(app.staticTexts["шт"], "menu-шт")
+        XCTAssertTrue(app.staticTexts["1"].waitForExistence(timeout: 3),
+                      "stepper value not shown")
+        shot("06-stepper-count")
+        dump("hierarchy-stepper")
+        tap(app.textFields["nameField"], "nameField")
+        app.textFields["nameField"].typeText("Яйца")
+        let stepper = app.steppers["qtyStepper"]
+        if stepper.waitForExistence(timeout: 3) {
+            stepper.buttons.lastMatch.tap()   // «+»: 1 → 2
+        } else {
+            let inc = app.buttons.matching(
+                NSPredicate(format: "label CONTAINS[c] 'increment'")
+            ).firstMatch
+            if inc.waitForExistence(timeout: 3) {
+                inc.tap()
+            } else {
+                dump("hierarchy-no-stepper")
+            }
+        }
+        tap(app.buttons["save"], "save")
+        XCTAssertTrue(app.staticTexts["Яйца"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["2 шт"].waitForExistence(timeout: 5),
+                      "stepper qty not saved")
+        shot("07-three-items")
 
-        // ── экран редактирования по тапу на строку
-        app.staticTexts["Milk"].tap()
-        XCTAssertTrue(app.buttons["save"].waitForExistence(timeout: 5))
-        shot("07-edit")
-        app.buttons["save"].tap()
-        shot("08-final")
+        // ── сортировка по цене, затем по названию
+        tap(app.buttons["sortMenu"], "sortMenu")
+        let byPrice = app.staticTexts["По цене"].firstMatch
+        if !byPrice.waitForExistence(timeout: 3) { dump("hierarchy-sortmenu") }
+        byPrice.tap()
+        shot("08-sort-price")
+        tap(app.buttons["sortMenu"], "sortMenu")
+        tap(app.staticTexts["По названию"], "sort-name")
+        shot("09-sort-name")
+
+        // ── поиск: остаётся только «Хлеб»
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5), "search field missing")
+        search.tap()
+        search.typeText("Хлеб")
+        XCTAssertTrue(app.staticTexts["Хлеб"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["Молоко"].exists, "search filter failed")
+        shot("10-search")
+        // очистка поиска (кнопка «Clear text» внутри поля)
+        let clearBtn = app.searchFields.firstMatch.buttons.firstMatch
+        if clearBtn.waitForExistence(timeout: 3) { clearBtn.tap() }
+        sleep(1)
+        XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
+                      "search clear failed")
+
+        // ── вернуть сортировку по дате и отметить Молоко купленным
+        tap(app.buttons["sortMenu"], "sortMenu")
+        tap(app.staticTexts["По дате добавления"], "sort-date")
+        tap(app.buttons["toggle"], "toggle-Молоко")
+        XCTAssertFalse(app.staticTexts["Молоко"].waitForExistence(timeout: 3))
+        shot("11-buy-tab")
+
+        // ── вкладка «Куплено»
+        tap(app.tabBars.buttons["Куплено"], "tab-Куплено")
+        XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5))
+        shot("12-bought-tab")
+
+        // ── удаление с подтверждением: «Удалить позицию» → сниackbar «Отменить»
+        tap(app.staticTexts["Молоко"], "row-Молоко")
+        XCTAssertTrue(app.buttons["deleteButton"].waitForExistence(timeout: 5))
+        shot("13-edit")
+        tap(app.buttons["deleteButton"], "deleteButton")
+        XCTAssertTrue(app.staticTexts["Позиция удалена"].waitForExistence(timeout: 5),
+                      "undo snackbar missing")
+        XCTAssertFalse(app.staticTexts["Молоко"].exists, "item not removed")
+        shot("14-undo-snackbar")
+        tap(app.buttons["undoButton"], "undoButton")
+        XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
+                      "undo did not restore")
+        shot("15-restored")
+
+        // ── тёмная тема
+        XCUIDevice.shared.appearance = .dark
+        sleep(1)
+        shot("16-dark-bought")
+        tap(app.tabBars.buttons["Купить"], "tab-Купить")
+        sleep(1)
+        shot("17-dark-buy")
+        XCUIDevice.shared.appearance = .light
+
+        // ── английская локаль (перезапуск приложения)
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Buy"].waitForExistence(timeout: 15),
+                      "EN localization failed")
+        shot("18-en-buy")
+        tap(app.tabBars.buttons["Bought"], "tab-Bought")
+        XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
+                      "data must survive relaunch")
+        shot("19-en-bought")
     }
 }
