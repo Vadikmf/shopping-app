@@ -48,6 +48,11 @@ struct ContentView: View {
         }
         .overlay(alignment: .bottom) { undoToast }
         .preferredColorScheme(forcedScheme)
+        .onAppear {
+            // После рестарта приложения активность могла пережить процесс —
+            // иначе кнопка покажет «play» и создаст дубль.
+            liveStarted = !Activity<ShopActivityAttributes>.activities.isEmpty
+        }
         .task(id: undoToken) {
             //Snackbar живёт 6 секунд, потом исчезает.
             guard undoToken > 0 else { return }
