@@ -32,12 +32,20 @@ final class ShoppingAppUITests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, _ label: String) {
-        if element.waitForExistence(timeout: 5) {
-            element.firstMatch.tap()
-        } else {
+        guard element.waitForExistence(timeout: 5) else {
             dump("hierarchy-missing-\(label)")
             XCTFail("element not found: \(label)")
+            return
         }
+        let e = element.firstMatch
+        // Низ длинной формы: элемент существует, но под сгибом — AX-тап
+        // уходит в молоко. Скроллим, пока не станет hittable.
+        var scrolled = 0
+        while !e.isHittable && scrolled < 4 {
+            app.swipeUp()
+            scrolled += 1
+        }
+        e.tap()
     }
 
     /// Тумблер веса: тап по широкому Switch иногда не срабатывает

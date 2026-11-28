@@ -117,8 +117,14 @@ struct ContentView: View {
             )
             .toolbar {
                 addButton
-                ToolbarItem(placement: .primaryAction) { sortMenu }
-                liveActButton
+                // На iPhone третий отдельный primaryAction SwiftUI теряет —
+                // держим liveAct и сортировку в одном ToolbarItem.
+                ToolbarItem(placement: .primaryAction) {
+                    HStack(spacing: 14) {
+                        liveActInline
+                        sortMenu
+                    }
+                }
             }
         }
     }
@@ -221,13 +227,11 @@ struct ContentView: View {
 
     // MARK: — Live Activity «Покупки: N из M»
 
-    private var liveActButton: some ToolbarContent {
-        ToolbarItem(placement: .primaryAction) {
-            Button { toggleLiveActivity() } label: {
-                Image(systemName: liveStarted ? "stop.circle" : "play.circle")
-            }
-            .accessibilityIdentifier("liveAct")
+    private var liveActInline: some View {
+        Button { toggleLiveActivity() } label: {
+            Image(systemName: liveStarted ? "stop.circle" : "play.circle")
         }
+        .accessibilityIdentifier("liveAct")
     }
 
     private var liveState: ShopActivityAttributes.ContentState {
