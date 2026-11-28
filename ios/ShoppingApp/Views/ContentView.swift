@@ -1,0 +1,104 @@
+import SwiftUI
+import SwiftData
+
+struct ContentView: View {
+    @Environment(\.modelContext) private var context
+
+    // Блок 1 — что нужно купить.
+    @Query(
+        filter: #Predicate<ShoppingItem> { !$0.isPurchased },
+        sort: [SortDescriptor(\.createdAt)]
+    )
+    private var toBuy: [ShoppingItem]
+
+    // Блок 2 — что уже куплено (попадает сюда из блока 1).
+    @Query(
+        filter: #Predicate<ShoppingItem> { $0.isPurchased },
+        sort: [SortDescriptor(\.purchasedAt, order: .reverse)]
+    )
+    private var bought: [ShoppingItem]
+
+    @State private var showingAdd = false
+    @State private var editingItem: ShoppingItem?
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    ForEach(toBuy) { item in
+                        ItemRowView(
+                            item: item,
+                            onToggle: { toggle(item) },
+                            onEdit: { editingItem = item }
+                        )
+                            .swipeActions(edge: .trailing) {
+                                Button("Куплено") { toggle(item) }
+                                    .tint(.green)
+                            }
+                    }
+                    if toBuy.isEmpty {
+                        ContentUnavailableView(
+                            "Покупать нечего",
+                            systemImage: "cart",
+                            description: Text("Нажмите «+», чтобы добавить позицию.")
+                        )
+                    }
+                } header: {
+                    Text("Купить · \(toBuy.count)")
+                } footer: {
+                    if !toBuy.isEmpty {
+                        Text("Предполагаемая сумма: \(totalText)")
+                    }
+                }
+
+                if !bought.isEmpty {
+                    Section("Куплено · \(bought.count)") {
+                        ForEach(bought) { item in
+                            ItemRowView(
+                                item: item,
+                                onToggle: { toggle(item) },
+                                onEdit: { editingItem = item }
+                            )
+                                .swipeActions(edge: .trailing) {
+                                    Button("Вернуть") { toggle(item) }
+                                        .tint(.orange)
+                                }
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Покупки")
+            .toolbar {
+                // Блок 3 — добавление позиции вручную.
+                ToolbarItem(placement: .primaryAction) {
+                    Button {
+                        showingAdd = true
+                    } label: {
+                        Image(systemName: "plus")
+                    }
+                }
+            }
+            .sheet(isPresented: $showingAdd) {
+                AddItemView()
+            }
+        }
+    }
+
+    /// Перенос позиции между «Купить» и «Куплено».
+    private func toggle(_ item: ShoppingItem) {
+        item.isPurchased.toggle()
+        item.purchasedAt = item.isPurchased ? .now : nil
+        try? context.save()
+    }
+
+    /// Сумма только тех позиций «Купить», у которых указана цена.
+    private var totalText: String {
+        let total = toBuy.reduce(0) { $0 + ($1.price ?? 0) }
+        return total.currencyText ?? "—"
+    }
+}
+
+#Preview {
+    ContentView()
+        .modelContainer(for: ShoppingItem.self, inMemory: true)
+}

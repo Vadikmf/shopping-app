@@ -1,0 +1,22 @@
+name: ShoppingApp
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+targets:
+  ShoppingApp:
+    type: application
+    platform: iOS
+    sources:
+      - ShoppingApp
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDisplayName: Покупки
+        UILaunchScreen: {}
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
