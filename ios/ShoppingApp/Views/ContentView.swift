@@ -22,6 +22,25 @@ struct ContentView: View {
     @State private var editingItem: ShoppingItem?
 
     var body: some View {
+        TabView {
+            buyTab
+                .tabItem { Label("Купить", systemImage: "cart") }
+                .badge(toBuy.count)
+
+            boughtTab
+                .tabItem { Label("Куплено", systemImage: "checkmark.circle") }
+                .badge(bought.count)
+        }
+        .sheet(isPresented: $showingAdd) {
+            AddItemView()
+        }
+        .sheet(item: $editingItem) { item in
+            EditItemView(item: item)
+        }
+    }
+
+    // Вкладка 1 — позиции, которые ещё нужно купить.
+    private var buyTab: some View {
         NavigationStack {
             List {
                 Section {
@@ -43,48 +62,54 @@ struct ContentView: View {
                             description: Text("Нажмите «+», чтобы добавить позицию.")
                         )
                     }
-                } header: {
-                    Text("Купить · \(toBuy.count)")
                 } footer: {
                     if !toBuy.isEmpty {
                         Text("Предполагаемая сумма: \(totalText)")
                     }
                 }
+            }
+            .navigationTitle("Купить")
+            .toolbar { addButton }
+        }
+    }
 
-                if !bought.isEmpty {
-                    Section("Куплено · \(bought.count)") {
-                        ForEach(bought) { item in
-                            ItemRowView(
-                                item: item,
-                                onToggle: { toggle(item) },
-                                onEdit: { editingItem = item }
-                            )
-                                .swipeActions(edge: .trailing) {
-                                    Button("Вернуть") { toggle(item) }
-                                        .tint(.orange)
-                                }
+    // Вкладка 2 — уже купленные позиции.
+    private var boughtTab: some View {
+        NavigationStack {
+            List {
+                ForEach(bought) { item in
+                    ItemRowView(
+                        item: item,
+                        onToggle: { toggle(item) },
+                        onEdit: { editingItem = item }
+                    )
+                        .swipeActions(edge: .trailing) {
+                            Button("Вернуть") { toggle(item) }
+                                .tint(.orange)
                         }
-                    }
+                }
+                if bought.isEmpty {
+                    ContentUnavailableView(
+                        "Пусто",
+                        systemImage: "checkmark.circle",
+                        description: Text("Отметьте позицию кружком — она попадёт сюда.")
+                    )
                 }
             }
-            .navigationTitle("Покупки")
-            .toolbar {
-                // Блок 3 — добавление позиции вручную.
-                ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        showingAdd = true
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityIdentifier("add")
-                }
+            .navigationTitle("Куплено")
+            .toolbar { addButton }
+        }
+    }
+
+    // Блок 3 — добавление позиции вручную (доступно с обеих вкладок).
+    private var addButton: some ToolbarContent {
+        ToolbarItem(placement: .primaryAction) {
+            Button {
+                showingAdd = true
+            } label: {
+                Image(systemName: "plus")
             }
-            .sheet(isPresented: $showingAdd) {
-                AddItemView()
-            }
-            .sheet(item: $editingItem) { item in
-                EditItemView(item: item)
-            }
+            .accessibilityIdentifier("add")
         }
     }
 

@@ -23,7 +23,7 @@ final class ShoppingAppUITests: XCTestCase {
     }
 
     func testShoppingFlow() throws {
-        XCTAssertTrue(app.navigationBars["Покупки"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15))
         shot("01-empty-list")
 
         // ── добавление: Молоко с весом и ценой
@@ -64,15 +64,21 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Bread"].exists)
         shot("04-two-items")
 
-        // ── отметка «куплено»: первый элемент переезжает во второй список
+        // ── отметка «куплено»: Milk уходит с вкладки «Купить»
         app.buttons["toggle"].firstMatch.tap()
-        shot("05-bought")
+        XCTAssertFalse(app.staticTexts["Milk"].waitForExistence(timeout: 3))
+        shot("05-buy-tab")
+
+        // ── вторая вкладка «Куплено»
+        app.tabBars.buttons["Куплено"].tap()
+        XCTAssertTrue(app.staticTexts["Milk"].waitForExistence(timeout: 5))
+        shot("06-bought-tab")
 
         // ── экран редактирования по тапу на строку
-        app.staticTexts["Bread"].tap()
+        app.staticTexts["Milk"].tap()
         XCTAssertTrue(app.buttons["save"].waitForExistence(timeout: 5))
-        shot("06-edit")
+        shot("07-edit")
         app.buttons["save"].tap()
-        shot("07-final")
+        shot("08-final")
     }
 }
