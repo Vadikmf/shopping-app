@@ -285,7 +285,7 @@ final class ShoppingAppUITests: XCTestCase {
         // XCUIDevice.appearance после системных алертов ненадёжен
         app.terminate()
         app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU",
-                               "-AppleInterfaceStyle", "Dark"]
+                               "-ForceDark"]
         app.launch()
         XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15),
                       "dark relaunch did not show Купить")

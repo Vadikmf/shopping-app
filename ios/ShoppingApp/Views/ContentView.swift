@@ -47,12 +47,21 @@ struct ContentView: View {
             })
         }
         .overlay(alignment: .bottom) { undoToast }
+        .preferredColorScheme(forcedScheme)
         .task(id: undoToken) {
             //Snackbar живёт 6 секунд, потом исчезает.
             guard undoToken > 0 else { return }
             try? await Task.sleep(for: .seconds(6))
             if !Task.isCancelled { deletedSnapshot = nil }
         }
+    }
+
+    /// Тесты и будущие Store-скриншоты пинуют тему аргументом запуска:
+    /// -AppleInterfaceStyle на iOS 18 симуляторе не применяется.
+    private var forcedScheme: ColorScheme? {
+        if CommandLine.arguments.contains("-ForceDark") { return .dark }
+        if CommandLine.arguments.contains("-ForceLight") { return .light }
+        return nil
     }
 
     /// Сниackbar «Позиция удалена» с кнопкой «Отменить».
