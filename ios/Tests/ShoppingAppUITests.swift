@@ -31,10 +31,9 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
         shot("02-add-form")
 
-        // Тапаем по подписи строки: в SwiftUI идентификатор Toggle
-        // сидит на ячейке, а не на самом switch, и тап по switch
-        // не всегда его переключает.
-        app.staticTexts["вес/шт."].tap()
+        // Тапаем по подписи строки Toggle (реальный label из кода):
+        // тап по строке переключает switch надёжнее, чем тап по нему.
+        app.staticTexts["Указать вес / количество"].tap()
         XCTAssertTrue(app.textFields["weightField"].waitForExistence(timeout: 5))
         app.textFields["weightField"].tap()
         app.textFields["weightField"].typeText("1")
