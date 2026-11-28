@@ -283,9 +283,13 @@ final class ShoppingAppUITests: XCTestCase {
         shot("17-live-activity")
 
         // ── Pro paywall (StoreKit Testing через Store.storekit).
-        // В CI-симуляторе нет sandbox-аккаунта Apple — SKTestSession
-        // подсовывает конфигурацию тестовому прогону сам.
+        // В CI-симуляторе нет sandbox-аккаунта Apple: SKTestSession подсовывает
+        // конфигурацию прогону и подавляет системные диалоги (disableDialogs),
+        // а покупка идёт РЕАЛЬНЫМ тапом по кнопке — Product.purchase() из
+        // приложения проходит автоматически. (Programmatic buyProduct(...)
+        // из SKTestSession на iOS 26 симе падает: SKTestErrorDomain Code=1.)
         let sk = try? SKTestSession(configurationFileNamed: "Store")
+        sk?.disableDialogs = true
         if sk != nil {
             // конфигурация действует только для процесса, запущенного после
             app.terminate()
@@ -298,20 +302,10 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(paywallBuy.waitForExistence(timeout: 8), "paywallBuy missing")
         XCTAssertTrue(app.buttons["paywallRestore"].exists, "paywallRestore missing")
         shot("18-paywall")
-        if let sk {
-            sk.disableDialogs = true
-            do {
-                _ = try sk.buyProduct(productIdentifier: "com.example.shoppingapp.pro")
-                XCTAssertTrue(app.staticTexts["proActive"].waitForExistence(timeout: 8),
-                              "proActive missing after test purchase")
-                shot("19-paywall-pro")
-            } catch {
-                let d = XCTAttachment(string: "SKTestSession purchase failed: \(error)")
-                d.name = "sktest-error"
-                d.lifetime = .keepAlways
-                add(d)
-            }
-        }
+        tapAt(paywallBuy, "paywallBuy")
+        XCTAssertTrue(app.staticTexts["proActive"].waitForExistence(timeout: 20),
+                      "proActive missing after purchase tap")
+        shot("19-paywall-pro")
         tap(app.navigationBars.buttons["Готово"], "paywall-done")
         sleep(1)
 
