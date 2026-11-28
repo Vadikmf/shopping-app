@@ -8,9 +8,15 @@ import StoreKitTest
 final class ShoppingAppUITests: XCTestCase {
 
     private var app: XCUIApplication!
+    private var sk: SKTestSession?
 
     override func setUpWithError() throws {
         continueAfterFailure = true
+        // StoreKit-тест-сессия создаётся ДО запуска приложения: приложение
+        // подключается к тест-серверу StoreKit в момент старта (паттерн Apple
+        // для UI-тестов). Иначе Product.products() видит пустой каталог.
+        sk = try? SKTestSession(configurationFileNamed: "Store")
+        sk?.disableDialogs = true
         app = XCUIApplication()
         app.launchArguments += ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
         app.launch()
@@ -282,15 +288,8 @@ final class ShoppingAppUITests: XCTestCase {
         sleep(2)
         shot("17-live-activity")
 
-        // ── Pro paywall (StoreKit Testing через Store.storekit).
-        // В CI-симуляторе нет sandbox-аккаунта Apple: SKTestSession подавляет
-        // системные диалоги (disableDialogs), покупка — РЕАЛЬНЫЙ тап по кнопке,
-        // Product.purchase() проходит автоматически.
-        // ВАЖНО: не перезапускать app из XCUITest — relaunch теряет StoreKit-
-        // конфигурацию, которую вхэнджил xcodebuild (кнопка без цены, product == nil).
-        // Programmatic buyProduct(...) тоже мёртв: SKTestErrorDomain Code=1.
-        let sk = try? SKTestSession(configurationFileNamed: "Store")
-        sk?.disableDialogs = true
+        // ── Pro paywall (StoreKit Testing). Тест-сессия создана в setUp ДО
+        // запуска приложения — приложение подключено к тест-серверу StoreKit.
         tapAt(app.buttons["proButton"], "proButton")
         let paywallBuy = app.buttons["paywallBuy"]
         XCTAssertTrue(paywallBuy.waitForExistence(timeout: 8), "paywallBuy missing")

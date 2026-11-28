@@ -56,6 +56,13 @@ struct PaywallView: View {
             }
             .navigationTitle("Покупки Pro")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear {
+                // продукт мог не отдаться на раннем старте приложения —
+                // повторяем запрос при каждом открытии paywall
+                if purchase.product == nil {
+                    Task { await purchase.load() }
+                }
+            }
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Готово") { dismiss() }

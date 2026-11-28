@@ -32,6 +32,7 @@
   "settings" : {
     "_storeKitVersion" : 2
   },
+  "storefront" : "RUS",
   "subscriptionGroups" : [],
   "version" : {
     "major" : 4,
