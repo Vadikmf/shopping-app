@@ -299,9 +299,9 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.buttons["paywallRestore"].exists, "paywallRestore missing")
         shot("18-paywall")
         if let sk {
-            sk.disableHomescreenOverlay = true
+            sk.disableDialogs = true
             do {
-                _ = try sk.purchaseProduct(withIdentifier: "com.example.shoppingapp.pro")
+                _ = try sk.buyProduct(productIdentifier: "com.example.shoppingapp.pro")
                 XCTAssertTrue(app.staticTexts["proActive"].waitForExistence(timeout: 8),
                               "proActive missing after test purchase")
                 shot("19-paywall-pro")
