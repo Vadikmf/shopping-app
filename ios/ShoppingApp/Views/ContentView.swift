@@ -25,6 +25,8 @@ struct ContentView: View {
     @State private var deletedSnapshot: DeletedSnapshot?
     @State private var undoToken: Int = 0
     @State private var liveStarted = false
+    @State private var showingPaywall = false
+    @StateObject private var purchase = PurchaseManager()
     @AppStorage("sortKey") private var sortKey = "date"
 
     var body: some View {
@@ -45,6 +47,10 @@ struct ContentView: View {
                 deletedSnapshot = snapshot
                 undoToken += 1
             })
+        }
+        .sheet(isPresented: $showingPaywall) {
+            PaywallView()
+                .environmentObject(purchase)
         }
         .overlay(alignment: .bottom) { undoToast }
         .preferredColorScheme(forcedScheme)
@@ -135,6 +141,7 @@ struct ContentView: View {
                 // держим liveAct и сортировку в одном ToolbarItem.
                 ToolbarItem(placement: .primaryAction) {
                     HStack(spacing: 14) {
+                        proInline
                         liveActInline
                         sortMenu
                     }
@@ -237,6 +244,15 @@ struct ContentView: View {
         try? context.save()
         ListSync.sync(context: context)
         refreshLiveActivity()
+    }
+
+    // MARK: — Pro (StoreKit 2, разовая покупка)
+
+    private var proInline: some View {
+        Button { showingPaywall = true } label: {
+            Image(systemName: purchase.isPro ? "crown.fill" : "crown")
+        }
+        .accessibilityIdentifier("proButton")
     }
 
     // MARK: — Live Activity «Покупки: N из M»

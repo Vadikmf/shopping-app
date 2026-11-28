@@ -1,7 +1,7 @@
 name: iOS build check
 on:
   push:
-    paths: ['ios/**', 'Support/**', 'project.yml', '.github/**']
+    paths: ['ios/**', 'Support/**', 'scripts/**', 'project.yml', '.github/**']
   workflow_dispatch:
 
 jobs:
@@ -23,14 +23,25 @@ jobs:
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO build
 
-      - name: UI test with screenshots
+      - name: UI test (flow + paywall, iPhone 16)
         run: |
           rm -rf test.xcresult
           xcodebuild test \
             -project ShoppingApp.xcodeproj -scheme ShoppingApp \
             -destination 'platform=iOS Simulator,name=iPhone 16,OS=latest' \
-            -only-testing:ShoppingAppUITests \
+            -only-testing:ShoppingAppUITests/ShoppingAppUITests/testShoppingFlow \
             -resultBundlePath test.xcresult \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Store shots (iPhone 16 Pro Max)
+        continue-on-error: true
+        run: |
+          rm -rf store.xcresult
+          xcodebuild test \
+            -project ShoppingApp.xcodeproj -scheme ShoppingApp \
+            -destination 'platform=iOS Simulator,name=iPhone 16 Pro Max,OS=latest' \
+            -only-testing:ShoppingAppUITests/ShoppingAppUITests/testStoreScreenshots \
+            -resultBundlePath store.xcresult \
             CODE_SIGNING_ALLOWED=NO
 
       - name: Extract screenshots from xcresult
@@ -45,10 +56,36 @@ jobs:
             --path test.xcresult --output-path screenshots || true
           ls -la screenshots
 
+      - name: Extract store attachments
+        if: always()
+        run: |
+          mkdir -p store_att
+          xcrun xcresulttool export attachments \
+            --path store.xcresult --output-path store_att 2>/dev/null \
+          || xcrun xcresulttool exportAttachments \
+            --path store.xcresult --output-path store_att 2>/dev/null \
+          || true
+          ls -la store_att
+
+      - name: Compose Store screenshots (marketing backdrops)
+        if: always()
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 scripts/make_store_screenshots.py store_att store_final
+
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
           path: screenshots
+          if-no-files-found: warn
+
+      - name: Upload Store screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: store-screenshots
+          path: store_final
           if-no-files-found: warn

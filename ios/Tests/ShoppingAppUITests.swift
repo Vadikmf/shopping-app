@@ -1,4 +1,5 @@
 import XCTest
+import StoreKitTesting
 
 /// Прогон сценария по реальному приложению в симуляторе со скриншотами
 /// каждого экрана. Скриншоты загружаются как артефакт сборки.
@@ -281,6 +282,39 @@ final class ShoppingAppUITests: XCTestCase {
         sleep(2)
         shot("17-live-activity")
 
+        // ── Pro paywall (StoreKit Testing через Store.storekit).
+        // В CI-симуляторе нет sandbox-аккаунта Apple — SKTestSession
+        // подсовывает конфигурацию тестовому прогону сам.
+        let sk = try? SKTestSession(configurationFileNamed: "Store")
+        if sk != nil {
+            // конфигурация действует только для процесса, запущенного после
+            app.terminate()
+            app.launch()
+            XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15),
+                          "relaunch after SKTestSession failed")
+        }
+        tapAt(app.buttons["proButton"], "proButton")
+        let paywallBuy = app.buttons["paywallBuy"]
+        XCTAssertTrue(paywallBuy.waitForExistence(timeout: 8), "paywallBuy missing")
+        XCTAssertTrue(app.buttons["paywallRestore"].exists, "paywallRestore missing")
+        shot("18-paywall")
+        if let sk {
+            sk.disableHomescreenOverlay = true
+            do {
+                _ = try sk.purchaseProduct(withIdentifier: "com.example.shoppingapp.pro")
+                XCTAssertTrue(app.staticTexts["proActive"].waitForExistence(timeout: 8),
+                              "proActive missing after test purchase")
+                shot("19-paywall-pro")
+            } catch {
+                let d = XCTAttachment(string: "SKTestSession purchase failed: \(error)")
+                d.name = "sktest-error"
+                d.lifetime = .keepAlways
+                add(d)
+            }
+        }
+        tap(app.navigationBars.buttons["Готово"], "paywall-done")
+        sleep(1)
+
         // ── тёмная тема: перезапуск с явным interface style —
         // XCUIDevice.appearance после системных алертов ненадёжен
         app.terminate()
@@ -290,10 +324,10 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15),
                       "dark relaunch did not show Купить")
         sleep(1)
-        shot("18-dark-buy")
+        shot("20-dark-buy")
         tapAt(app.tabBars.buttons["Куплено"], "tab-Куплено")
         sleep(1)
-        shot("19-dark-bought")
+        shot("21-dark-bought")
 
         // ── английская локаль (перезапуск приложения)
         app.terminate()
@@ -301,10 +335,127 @@ final class ShoppingAppUITests: XCTestCase {
         app.launch()
         XCTAssertTrue(app.navigationBars["Buy"].waitForExistence(timeout: 15),
                       "EN localization failed")
-        shot("20-en-buy")
+        shot("22-en-buy")
         tap(app.tabBars.buttons["Bought"], "tab-Bought")
         XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
                       "data must survive relaunch")
-        shot("21-en-bought")
+        shot("23-en-bought")
+    }
+
+    /// Штатное добавление позиции через форму (вес/единицы/цена — необязательны).
+    private func addItem(name: String, weight: String? = nil,
+                         price: String? = nil, qty: Int? = nil) {
+        tap(app.buttons["add"], "add")
+        XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5),
+                      "add form for \(name)")
+        if weight != nil || qty != nil { ensureWeightVisible() }
+        if let weight {
+            tap(app.textFields["weightField"], "weightField")
+            app.textFields["weightField"].typeText(weight)
+        }
+        if let qty, qty > 1 {
+            tap(pickerButton(startingWith: "Единица"), "unit-picker")
+            tap(pickerItem("шт"), "menu-шт")
+            for _ in 1..<qty { tap(app.buttons["qtyPlus"], "qtyPlus") }
+        }
+        tap(app.textFields["nameField"], "nameField")
+        app.textFields["nameField"].typeText(name)
+        if let price {
+            tap(app.textFields["priceField"], "priceField")
+            app.textFields["priceField"].typeText(price)
+        }
+        tap(app.buttons["save"], "save")
+        XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5),
+                      "add \(name) failed")
+    }
+
+    // MARK: — Store-кадры (отдельный прогон на iPhone 16 Pro Max,
+    // маркетинговые подложки собирает scripts/make_store_screenshots.py)
+
+    func testStoreScreenshots() throws {
+        continueAfterFailure = true
+        // чистый стор и «витринный» список для красивых кадров
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU",
+                               "-ResetStore"]
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15),
+                      "store test: no Купить after ResetStore")
+
+        addItem(name: "Молоко", weight: "1", price: "89")
+        addItem(name: "Хлеб", price: "35")
+        addItem(name: "Кофе", price: "549")
+        addItem(name: "Сыр", weight: "0.4", price: "249")
+        addItem(name: "Бананы", weight: "1", price: "129")
+        addItem(name: "Яйца", qty: 2)
+        sleep(1)
+        shot("st-01-list")
+
+        // поиск
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5), "search missing")
+        search.tap()
+        search.typeText("Мол")
+        XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5))
+        shot("st-02-search")
+        let clearBtn = app.searchFields.firstMatch.buttons.firstMatch
+        if clearBtn.waitForExistence(timeout: 3) { clearBtn.tap() }
+        let cancelSearch = app.buttons["Отменить"]
+        if cancelSearch.waitForExistence(timeout: 3) { cancelSearch.tap() }
+        sleep(1)
+
+        // заполненная форма добавления
+        tap(app.buttons["add"], "add")
+        XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5),
+                      "add form (store)")
+        ensureWeightVisible()
+        tap(app.textFields["weightField"], "weightField")
+        app.textFields["weightField"].typeText("0.3")
+        tap(app.textFields["nameField"], "nameField")
+        app.textFields["nameField"].typeText("Творог")
+        tap(app.textFields["priceField"], "priceField")
+        app.textFields["priceField"].typeText("139")
+        shot("st-03-add")
+        tap(app.buttons["save"], "save")
+        XCTAssertTrue(app.staticTexts["Творог"].waitForExistence(timeout: 5))
+
+        // напоминание в форме редактирования
+        tap(app.staticTexts["Молоко"], "row-Молоко")
+        ensureReminderOn()
+        XCTAssertTrue(app.switches["geoToggle"].waitForExistence(timeout: 5),
+                      "geoToggle missing")
+        shot("st-04-reminder")
+        tap(app.buttons["save"], "save-reminder")
+        XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5))
+
+        // отметить Молоко купленным (через поиск — чтобы тумблер был единственный)
+        let search2 = app.searchFields.firstMatch
+        if search2.waitForExistence(timeout: 5) {
+            search2.tap()
+            search2.typeText("Молоко")
+            XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5))
+            tap(app.buttons["toggle"], "toggle-Молоко")
+            XCTAssertFalse(app.staticTexts["Молоко"].waitForExistence(timeout: 3))
+            let cancel2 = app.buttons["Отменить"]
+            if cancel2.waitForExistence(timeout: 3) { cancel2.tap() }
+            sleep(1)
+        }
+        tapAt(app.tabBars.buttons["Куплено"], "tab-Куплено")
+        XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5),
+                      "Молоко not in Куплено")
+        shot("st-05-bought")
+
+        // тёмная тема
+        app.terminate()
+        app.launchArguments = ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU",
+                               "-ForceDark"]
+        app.launch()
+        XCTAssertTrue(app.navigationBars["Купить"].waitForExistence(timeout: 15),
+                      "dark store test: no Купить")
+        sleep(1)
+        shot("st-06-dark-list")
+        tapAt(app.tabBars.buttons["Куплено"], "tab-Куплено")
+        sleep(1)
+        shot("st-07-dark-bought")
     }
 }

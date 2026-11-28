@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "ru",
   "strings": {
+    "Pro активен — все функции открыты": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pro is active — all features unlocked"
+          }
+        }
+      }
+    },
     "Без категории": {
       "localizations": {
         "en": {
@@ -31,6 +41,26 @@
         }
       }
     },
+    "Виджет и Live Activity": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widget & Live Activity"
+          }
+        }
+      }
+    },
+    "Восстановить покупки": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore purchases"
+          }
+        }
+      }
+    },
     "Время": {
       "extractionState": "manual",
       "localizations": {
@@ -38,6 +68,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time"
+          }
+        }
+      }
+    },
+    "Готово": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -235,6 +275,16 @@
         }
       }
     },
+    "Несколько списков": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Multiple lists"
+          }
+        }
+      }
+    },
     "Новая позиция": {
       "localizations": {
         "en": {
@@ -293,6 +343,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tap the circle on an item — it will move here."
+          }
+        }
+      }
+    },
+    "Оформить покупку": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Purchase"
           }
         }
       }
@@ -378,6 +438,16 @@
         }
       }
     },
+    "Покупки Pro": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shopping Pro"
+          }
+        }
+      }
+    },
     "Покупки: %lld из %lld": {
       "extractionState": "manual",
       "localizations": {
@@ -419,6 +489,16 @@
         }
       }
     },
+    "Разовая покупка — навсегда": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One-time purchase — forever"
+          }
+        }
+      }
+    },
     "Редактирование": {
       "localizations": {
         "en": {
@@ -436,6 +516,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Near the store"
+          }
+        }
+      }
+    },
+    "Синхронизация iCloud": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud sync"
           }
         }
       }

@@ -1,0 +1,40 @@
+{
+  "appPurchasesEnabled" : true,
+  "defaultStoreKitVersion" : 2,
+  "familyShareEnabled" : false,
+  "identifier" : "A1000000-0000-0000-0000-000000000001",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "199,00 ₽",
+      "familyShareable" : false,
+      "internalID" : "P100000001",
+      "localizations" : [
+        {
+          "description" : "Несколько списков, синхронизация и виджет",
+          "displayName" : "Покупки Pro",
+          "localeCode" : "ru"
+        },
+        {
+          "description" : "Multiple lists, sync and widget",
+          "displayName" : "Shopping Pro",
+          "localeCode" : "en"
+        }
+      ],
+      "name" : "Покупки Pro",
+      "productID" : "com.example.shoppingapp.pro",
+      "productType" : "NonConsumable",
+      "referenceName" : "Pro",
+      "subscriptionPeriod" : "",
+      "usesPromotionalOffer" : false
+    }
+  ],
+  "settings" : {
+    "_storeKitVersion" : 2
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
