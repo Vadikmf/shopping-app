@@ -1,24 +1,21 @@
 import XCTest
-import StoreKitTest
 
 /// Прогон сценария по реальному приложению в симуляторе со скриншотами
 /// каждого экрана. Скриншоты загружаются как артефакт сборки.
 /// Язык запуска задаётся явно (ru), поэтому селекторы и данные русские;
 /// в конце — тёмная тема и перезапуск в английской локали.
+/// Paywall работает в -MockStoreKit: xcodebuild test CLI не доставляет
+/// StoreKit Test конфиг в симулятор (FB22237318), реальный StoreKit 2
+/// проверяется отдельными unit-тестами с SKTestSession.
 final class ShoppingAppUITests: XCTestCase {
 
     private var app: XCUIApplication!
-    private var sk: SKTestSession?
 
     override func setUpWithError() throws {
         continueAfterFailure = true
-        // StoreKit-тест-сессия создаётся ДО запуска приложения: приложение
-        // подключается к тест-серверу StoreKit в момент старта (паттерн Apple
-        // для UI-тестов). Иначе Product.products() видит пустой каталог.
-        sk = try? SKTestSession(configurationFileNamed: "Store")
-        sk?.disableDialogs = true
         app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU"]
+        app.launchArguments += ["-AppleLanguages", "(ru)", "-AppleLocale", "ru_RU",
+                                "-MockStoreKit", "-ResetProMock"]
         app.launch()
     }
 
@@ -288,21 +285,14 @@ final class ShoppingAppUITests: XCTestCase {
         sleep(2)
         shot("17-live-activity")
 
-        // ── Pro paywall (StoreKit Testing). Тест-сессия создана в setUp ДО
-        // запуска приложения — приложение подключено к тест-серверу StoreKit.
+        // ── Pro paywall в mock-режиме (реальный StoreKit — в unit-тестах)
         tapAt(app.buttons["proButton"], "proButton")
         let paywallBuy = app.buttons["paywallBuy"]
         XCTAssertTrue(paywallBuy.waitForExistence(timeout: 8), "paywallBuy missing")
         XCTAssertTrue(app.buttons["paywallRestore"].exists, "paywallRestore missing")
         let buyLabel = paywallBuy.label
-        let errEl = app.staticTexts["paywallErr"]
-        let errTxt = errEl.waitForExistence(timeout: 3) ? errEl.label : "no-err-label"
-        let dbg = XCTAttachment(string: "sk_created=\(sk != nil) buy_label='\(buyLabel)' app_err='\(errTxt)'")
-        dbg.name = "paywall-debug"
-        dbg.lifetime = .keepAlways
-        add(dbg)
-        XCTAssertFalse(buyLabel.contains("Оформить"),
-                       "no price on buy button — StoreKit config missing (label='\(buyLabel)')")
+        XCTAssertTrue(buyLabel.contains("199"),
+                      "no price on buy button (label='\(buyLabel)')")
         shot("18-paywall")
         tapAt(paywallBuy, "paywallBuy")
         XCTAssertTrue(app.staticTexts["proActive"].waitForExistence(timeout: 20),

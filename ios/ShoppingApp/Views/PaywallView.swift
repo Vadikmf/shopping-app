@@ -36,13 +36,13 @@ struct PaywallView: View {
                                 }
                             }
                         } label: {
-                            Text(purchase.product?.displayPrice
+                            Text(purchase.priceText
                                  ?? "Оформить покупку")
                                 .font(.headline)
                                 .frame(maxWidth: .infinity)
                         }
                         .buttonStyle(.borderedProminent)
-                        .disabled(purchase.product == nil || purchase.busy)
+                        .disabled(purchase.priceText == nil || purchase.busy)
                         .accessibilityIdentifier("paywallBuy")
 
                         Button("Восстановить покупки") {
@@ -51,7 +51,7 @@ struct PaywallView: View {
                         .font(.footnote)
                         .accessibilityIdentifier("paywallRestore")
 
-                        if purchase.product == nil {
+                        if purchase.priceText == nil {
                             Text("load: " + (purchase.lastLoadError ?? "no products"))
                                 .font(.caption2)
                                 .foregroundStyle(.secondary)
@@ -66,7 +66,7 @@ struct PaywallView: View {
             .onAppear {
                 // продукт мог не отдаться на раннем старте приложения —
                 // повторяем запрос при каждом открытии paywall
-                if purchase.product == nil {
+                if purchase.product == nil && !purchase.mockMode {
                     Task { await purchase.load() }
                 }
             }

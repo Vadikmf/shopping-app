@@ -65,6 +65,21 @@ targets:
         SWIFT_VERSION: "5.9"
         GENERATE_INFOPLIST_FILE: YES
 
+  ShoppingAppTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - ios/UnitTests
+      - path: Store.storekit
+        buildPhase: resources
+    dependencies:
+      - target: ShoppingApp
+      - sdk: StoreKitTest.framework
+    settings:
+      base:
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   ShoppingApp:
     build:
@@ -80,6 +95,18 @@ schemes:
           defaultPlan: true
       targets:
         - name: ShoppingAppUITests
+          parallelizable: false
+          randomizeOrder: false
+
+  UnitTests:
+    build:
+      targets:
+        ShoppingApp: all
+        ShoppingAppTests: [test]
+    test:
+      config: Debug
+      targets:
+        - name: ShoppingAppTests
           parallelizable: false
           randomizeOrder: false
 

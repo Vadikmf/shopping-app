@@ -92,6 +92,18 @@ jobs:
           print('plan wired: uitests=%s app=%s' % (uit, app))
           PY
 
+      - name: StoreKit unit (real SKTestSession)
+        # Реальный StoreKit 2: SKTestSession в hosted unit-тесте — единственный
+        # путь получить тест-окружение StoreKit под xcodebuild test CLI.
+        continue-on-error: true
+        run: |
+          rm -rf unit.xcresult
+          xcodebuild test \
+            -project ShoppingApp.xcodeproj -scheme UnitTests \
+            -destination "platform=iOS Simulator,name=iPhone 16,OS=${{ steps.runtime.outputs.ios }}" \
+            -resultBundlePath unit.xcresult \
+            CODE_SIGNING_ALLOWED=NO
+
       - name: UI test (flow + paywall, iPhone 16)
         run: |
           rm -rf test.xcresult

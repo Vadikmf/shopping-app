@@ -7,7 +7,19 @@ import StoreKit
 final class PurchaseManager: ObservableObject {
     static let proID = "com.example.shoppingapp.pro"
 
+    /// Детерминированный тест-режим: локальная цена и «покупка» без StoreKit.
+    /// Нужен потому, что xcodebuild test (CLI) не доставляет StoreKit Test
+    /// конфиг в симулятор — синхронизация только через Xcode IDE (FB22237318).
+    static let mockArg = "-MockStoreKit"
+    static let resetMockArg = "-ResetProMock"
+    private static let mockProKey = "proMockPurchased"
+    static let mockPrice = "199 ₽"
+
+    let mockMode = CommandLine.arguments.contains(mockArg)
+
     @Published private(set) var product: Product?
+    /// отображаемая цена для UI (реальный StoreKit или mock)
+    @Published private(set) var priceText: String?
     @Published private(set) var isPro = false
     @Published private(set) var busy = false
     /// последняя ошибка загрузки каталога (для диагностики в UI-тестах)
@@ -16,6 +28,9 @@ final class PurchaseManager: ObservableObject {
     private var updatesTask: Task<Void, Never>?
 
     init() {
+        if CommandLine.arguments.contains(Self.resetMockArg) {
+            UserDefaults.standard.removeObject(forKey: Self.mockProKey)
+        }
         updatesTask = Self.listenForUpdates(owner: self)
         Task {
             await load()
@@ -26,8 +41,13 @@ final class PurchaseManager: ObservableObject {
     deinit { updatesTask?.cancel() }
 
     func load() async {
+        if mockMode {
+            priceText = Self.mockPrice
+            return
+        }
         do {
             product = try await Product.products(for: [Self.proID]).first
+            priceText = product?.displayPrice
             lastLoadError = nil
         } catch {
             lastLoadError = String(describing: error)
@@ -35,6 +55,10 @@ final class PurchaseManager: ObservableObject {
     }
 
     func refreshEntitlements() async {
+        if mockMode {
+            isPro = UserDefaults.standard.bool(forKey: Self.mockProKey)
+            return
+        }
         var pro = false
         for await verification in Transaction.currentEntitlements {
             if case .verified(let transaction) = verification,
@@ -47,6 +71,11 @@ final class PurchaseManager: ObservableObject {
 
     /// true — покупка совершена и подтверждена подписью Apple.
     func purchase() async -> Bool {
+        if mockMode {
+            UserDefaults.standard.set(true, forKey: Self.mockProKey)
+            isPro = true
+            return true
+        }
         guard let product, !busy else { return false }
         busy = true
         defer { busy = false }
