@@ -1,0 +1,69 @@
+Application, 0x101ab2fb0, pid: 7496, label: 'Покупки' <App element pid: 7496>
+  Window (Main), 0x101ab42e0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362304032.4>
+    Other, 0x101ab8980, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362343328.5>
+      Other, 0x101ab8da0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362371072.6>
+        Other, 0x101ab59a0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4343306464.7>
+          Other, 0x101ab95e0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4343290352.8>
+            Other, 0x101b62770, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4343385120.9>
+              Other, 0x101b71960, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4344892192.10>
+                Other, 0x101b6faa0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4344926912.12>
+                  Other, 0x101b70f50, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4343400560.15>
+                    Other, 0x101b715f0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362743904.17>
+                      Other, 0x101b712b0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362743120.18>
+                        Other, 0x101b72000, {{0.0, 0.0}, {393.0, 852.0}}, value: 2 <AX element pid: 7496, elementOrHash.elementID: 4362396160.19>
+                          NavigationBar, 0x101b5f690, {{0.0, 53.7}, {393.0, 148.0}}, identifier: 'Купить' <AX element pid: 7496, elementOrHash.elementID: 4343452720.20>
+                            Other, 0x101b604a0, {{244.0, 60.7}, {39.0, 30.0}}, identifier: 'add', label: 'Добавить' <AX element pid: 7496, elementOrHash.elementID: 4371575808.22>
+                              Other, 0x101b5fd90, {{244.0, 60.7}, {39.0, 30.0}} <AX element pid: 7496, elementOrHash.elementID: 4362579184.27>
+                                Button, 0x101b6e920, {{244.0, 60.7}, {39.0, 30.0}}, identifier: 'add', label: 'Добавить' <AX element pid: 7496, elementOrHash.elementID: 4362430176.31>
+                            Other, 0x101b6f3e0, {{291.0, 58.7}, {86.0, 34.0}}, identifier: 'liveAct', label: 'Воспроизвести' <AX element pid: 7496, elementOrHash.elementID: 4371984384.23>
+                              Other, 0x101b6ecc0, {{291.0, 58.7}, {86.0, 34.0}} <AX element pid: 7496, elementOrHash.elementID: 4362632992.28>
+                                Button, 0x101b6f060, {{291.0, 58.7}, {33.7, 34.0}}, identifier: 'liveAct', label: 'Воспроизвести' <AX element pid: 7496, elementOrHash.elementID: 4362627264.32>
+                                Button, 0x101b620a0, {{338.7, 58.7}, {38.3, 34.0}}, identifier: 'sortMenu', label: 'Сортировать' <AX element pid: 7496, elementOrHash.elementID: 4362630560.33>
+                                  Button, 0x101b59250, {{338.7, 58.7}, {38.3, 34.0}} <AX element pid: 7496, elementOrHash.elementID: 4362591440.35>
+                                    Other, 0x101b5ec10, {{338.7, 58.7}, {38.3, 34.0}} <AX element pid: 7496, elementOrHash.elementID: 4362635088.38>
+                                      Image, 0x101b5ef90, {{338.7, 58.7}, {38.3, 34.0}}, identifier: 'arrow.up.arrow.down', label: 'Сортировать' <AX element pid: 7496, elementOrHash.elementID: 4362633424.43>
+                            StaticText, 0x101b60ed0, {{16.0, 101.3}, {117.3, 40.7}}, label: 'Купить' <AX element pid: 7496, elementOrHash.elementID: 4344956192.24>
+                            SearchField, 0x101b66530, {{16.0, 150.7}, {361.0, 36.0}}, label: 'Поиск', placeholderValue: 'Поиск' <AX element pid: 7496, elementOrHash.elementID: 4372003328.25>
+                              Image, 0x101b65e60, {{22.0, 159.0}, {20.3, 18.7}}, identifier: 'magnifyingglass', label: 'Поиск' <AX element pid: 7496, elementOrHash.elementID: 4362463680.29>
+                          Other, 0x101b66c40, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362396912.21>
+                            Other, 0x101b67da0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362565360.26>
+                              Other, 0x101b62aa0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4343446896.30>
+                                Other, 0x101b623e0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4343405232.34>
+                                  CollectionView, 0x101b6e230, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4354432000.36>
+                                    Other, 0x101b6e5a0, {{-16.0, -1502.3}, {425.0, 3548.3}} <AX element pid: 7496, elementOrHash.elementID: 4343496768.39>
+                                    Cell, 0x101b6db40, {{16.0, 201.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4355563008.491>
+                                      Other, 0x101b6dec0, {{16.0, 201.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4344203376.493>
+                                        Other, 0x101b6bf30, {{16.0, 201.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4344203872.495>
+                                      Other, 0x101b6c600, {{16.0, 201.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4344202448.494>
+                                        Other, 0x101b6c970, {{16.0, 201.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4355564544.496>
+                                          Other, 0x101b6ccd0, {{16.0, 201.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4362738112.497>
+                                            Button, 0x101b6d030, {{34.0, 212.7}, {22.0, 22.0}}, identifier: 'toggle', label: 'circle' <AX element pid: 7496, elementOrHash.elementID: 4362242880.498>
+                                            StaticText, 0x101b6c290, {{70.0, 213.5}, {39.7, 20.3}}, label: 'Хлеб' <AX element pid: 7496, elementOrHash.elementID: 4363050128.499>
+                                            StaticText, 0x101b6bbe0, {{305.7, 214.7}, {55.3, 18.0}}, label: '55,00 ₽' <AX element pid: 7496, elementOrHash.elementID: 4362959008.500>
+                                    Cell, 0x101b64240, {{16.0, 245.7}, {361.0, 62.7}} <AX element pid: 7496, elementOrHash.elementID: 4356317184.289>
+                                      Other, 0x101b69ff0, {{16.0, 245.7}, {361.0, 62.7}} <AX element pid: 7496, elementOrHash.elementID: 4344160352.291>
+                                        Other, 0x101b6a350, {{16.0, 245.7}, {361.0, 62.7}} <AX element pid: 7496, elementOrHash.elementID: 4343457024.295>
+                                      Other, 0x101b6a6b0, {{16.0, 245.7}, {361.0, 62.7}} <AX element pid: 7496, elementOrHash.elementID: 4343618752.292>
+                                        Other, 0x101b6b860, {{16.0, 245.7}, {361.0, 62.7}} <AX element pid: 7496, elementOrHash.elementID: 4353742336.296>
+                                          Other, 0x101b6ad60, {{16.0, 245.7}, {361.0, 62.7}} <AX element pid: 7496, elementOrHash.elementID: 4345197728.946>
+                                            Button, 0x101b6aa10, {{34.0, 266.0}, {22.0, 22.0}}, identifier: 'toggle', label: 'circle' <AX element pid: 7496, elementOrHash.elementID: 4345195728.951>
+                                            StaticText, 0x101b69920, {{70.0, 258.7}, {40.3, 20.3}}, label: 'Яйца' <AX element pid: 7496, elementOrHash.elementID: 4345196160.952>
+                                            StaticText, 0x101b69c70, {{70.0, 281.0}, {26.7, 14.3}}, label: '2 шт' <AX element pid: 7496, elementOrHash.elementID: 4345197296.953>
+                                    Other, 0x101b634c0, {{70.0, 245.3}, {307.0, 0.3}} <AX element pid: 7496, elementOrHash.elementID: 4344192256.492>
+                                    Cell, 0x101b63b80, {{16.0, 308.3}, {361.0, 33.7}} <AX element pid: 7496, elementOrHash.elementID: 4373274624.290>
+                                      Other, 0x101b645e0, {{16.0, 308.3}, {361.0, 33.7}} <AX element pid: 7496, elementOrHash.elementID: 4362621632.293>
+                                      Other, 0x101b64980, {{16.0, 308.3}, {361.0, 33.7}} <AX element pid: 7496, elementOrHash.elementID: 4362619552.294>
+                                        Other, 0x101b65790, {{16.0, 308.3}, {361.0, 33.7}} <AX element pid: 7496, elementOrHash.elementID: 4374223360.297>
+                                          Other, 0x101b653f0, {{16.0, 308.3}, {361.0, 33.7}} <AX element pid: 7496, elementOrHash.elementID: 4343456560.299>
+                                            StaticText, 0x101b65080, {{16.0, 308.3}, {361.0, 33.7}}, label: 'Предполагаемая сумма: 55,00 ₽' <AX element pid: 7496, elementOrHash.elementID: 4343972928.304>
+                                    Other, 0x101b64d00, {{360.0, 155.0}, {30.0, 614.0}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 % <AX element pid: 7496, elementOrHash.elementID: 4362643040.41>
+                                      Other, 0x101b63820, {{387.0, 522.3}, {3.0, 243.7}} <AX element pid: 7496, elementOrHash.elementID: 4362570768.46>
+                                    Other, 0x101b63160, {{360.0, 155.0}, {30.0, 614.0}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 % <AX element pid: 7496, elementOrHash.elementID: 4362643040.41>
+                                      Other, 0x101b62e10, {{387.0, 522.3}, {3.0, 243.7}} <AX element pid: 7496, elementOrHash.elementID: 4362570768.46>
+              TabBar, 0x101b668b0, {{0.0, 769.0}, {393.0, 83.0}}, label: 'Панель вкладок' <AX element pid: 7496, elementOrHash.elementID: 4343398560.11>
+                Button, 0x101b68120, {{2.0, 770.0}, {193.0, 48.0}}, identifier: 'cart', label: 'Купить', value: 2 объекта, Selected <AX element pid: 7496, elementOrHash.elementID: 4343307472.13>
+                  Image, 0x101b63ee0, {{82.3, 775.0}, {31.7, 26.7}}, identifier: 'cart.fill', label: 'магазинная тележка' <AX element pid: 7496, elementOrHash.elementID: 4362385664.16>
+                Button, 0x101b695c0, {{199.0, 770.0}, {192.0, 48.0}}, identifier: 'checkmark.circle', label: 'Куплено', value: 1 объект <AX element pid: 7496, elementOrHash.elementID: 4343416880.14>
+  Window, 0x101b5d6f0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4346021888.184>
+    Other, 0x101b684c0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4668371056.186>
+      Other, 0x101b68b70, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4343906864.188>

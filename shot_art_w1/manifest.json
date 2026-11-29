@@ -1,0 +1,232 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "789C86CB-75C7-4A84-8F46-333123354355.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.example_0_FD8D2632-68B7-4C36-B72D-50E64E0CF2AB.ShoppingApp",
+        "timestamp" : 1795877870.774
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "EE5AED95-DE6F-4683-A1A1-5506B7AFE77E",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-28 at 02.57.50 PM",
+        "timestamp" : 1795877870.774
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "DC706B32-F3EB-45F9-B7BA-BF6359A72D62.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "hierarchy-missing-weightField_0_8B7A7AC7-8271-4DCF-974C-E202976D162F.txt",
+        "timestamp" : 1795877868.479
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "74CA2484-3048-416F-8AC3-9982FBDEB9BE.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.example_0_A63090B3-2C04-4515-8B29-ED206FA17778.ShoppingApp",
+        "timestamp" : 1795877867.968
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "3E2AA842-A05F-40E7-ADD5-57F838871705",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-28 at 02.57.47 PM",
+        "timestamp" : 1795877867.969
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "1B004073-800E-4EAF-8038-19C0597C9D24.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_5EE5CA32-E23B-4FA2-81C3-5A8ACDC2334F.txt",
+        "timestamp" : 1795877867.765
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "8A54E47B-8319-4FE2-803D-50BEC06D3932.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_2B4E3A7B-E910-4CBF-AAB1-F9CF27ED5822.txt",
+        "timestamp" : 1795877866.72
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "8A2CD78A-31BE-48D0-A458-F04C5FF1AB0A.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_B907DE7D-5E98-4512-95A3-E71F2340C050.txt",
+        "timestamp" : 1795877865.719
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "6E3B289C-E637-4152-A7AA-616AFB81EAF5.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_AE4E0B4D-490C-4829-86BF-48B084FBEDC2.txt",
+        "timestamp" : 1795877864.721
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "FC5CCD1E-076A-4FA6-BFB2-D5A6AF66F34C.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_8497F6F6-DD4C-4282-863E-7330D74952D3.txt",
+        "timestamp" : 1795877863.715
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "9DAEA65B-56A2-4C1F-9190-3EE0C82BF70B.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.example_0_BBAEDF86-2D3D-4AAA-94B8-B95C0E584239.ShoppingApp",
+        "timestamp" : 1795877862.088
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "B0B4B22C-CEC4-437B-B443-329ADA7DFE2B",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-28 at 02.57.42 PM",
+        "timestamp" : 1795877862.088
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "CF12D059-56C1-4B63-B42A-BA736B5B974B.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_2B6D4143-44CA-4ECB-8E2B-8AFE312F7268.txt",
+        "timestamp" : 1795877861.912
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "EE1C56F8-7238-4618-9EA5-01F5855CB7B5.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_AD49C311-0ACA-4145-9B80-56D8AF7F9665.txt",
+        "timestamp" : 1795877860.912
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "644ABCE8-B013-4851-BE88-A28C81EFD050.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_EF4A0FAF-E3C6-43BA-99F2-9CC5EB28684B.txt",
+        "timestamp" : 1795877859.946
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "ACEFD0F0-95B0-4232-BC7A-0625383E8806.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_3E63A20B-422A-4989-A908-14E0EE6202E3.txt",
+        "timestamp" : 1795877858.921
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "3FBFF36E-2D95-4FC0-BBFF-9265DB6CEE65.txt",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Debug description for `\"weightField\" TextField`_0_733167F6-9625-46E2-93CB-9AEDA5427E9C.txt",
+        "timestamp" : 1795877857.914
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "FC75A537-0F5A-4978-80A8-8B9247D4CFA5",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-28 at 02.57.36 PM",
+        "timestamp" : 1795877856.836
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "94C1FE8D-DA72-4AE4-8B16-7925F745F8B2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-add-form_0_FD0C041B-39E8-4E08-A5AD-D13412E1A150.png",
+        "timestamp" : 1795877852.84
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "1DCAC890-CA83-46B3-9893-93A70D5C955C",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Synthesized Event 2026-11-28 at 02.57.30 PM",
+        "timestamp" : 1795877850.89
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "92B0FDFB-FB57-4B54-B0C9-AF25432C2CBD.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-empty-list_0_910E16A6-8D93-408B-BB1B-435314A80FC4.png",
+        "timestamp" : 1795877845.569
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "6D8A9213-78C8-44B5-B5BE-8123F8A4F84E.mp4",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "Screen Recording 2026-11-28 at 02.57.09 PM.mp4",
+        "timestamp" : 1795877829.608
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "86C1E22B-4A54-46B5-9DBA-59D5744B7DE2.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "Complete Issue Description.txt"
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "4B1D7371-6AA8-4E5E-9FFC-5F7E350DB8B7.txt",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "App UI hierarchy for com.example_0_C86C0D9C-8DAA-4857-9648-77D066861265.ShoppingApp",
+        "timestamp" : 1795877870.96
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "A8347FFB-09CB-4CBA-BC2A-8FC1AB5A284D",
+        "isAssociatedWithFailure" : true,
+        "suggestedHumanReadableName" : "UI Snapshot 2026-11-28 at 02.57.50 PM",
+        "timestamp" : 1795877870.96
+      }
+    ],
+    "testIdentifier" : "ShoppingAppUITests/testShoppingFlow()",
+    "testIdentifierURL" : "test://com.apple.xcode/ShoppingApp/ShoppingAppUITests/ShoppingAppUITests/testShoppingFlow"
+  }
+]

@@ -1,0 +1,5 @@
+Query chain:
+ →Find: Target Application 'com.example.ShoppingApp'
+  ↪︎Find: Descendants matching type Button
+    ↪︎Find: Elements matching predicate '"liveAct" IN identifiers'
+      ↪︎Find: First Match

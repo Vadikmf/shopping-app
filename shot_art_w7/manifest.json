@@ -1,0 +1,197 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "B4CFB9E3-0034-4859-92C7-0F43FC58A6B7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "21-en-bought_0_25424A4D-F97D-470C-B52A-ACA5444F95EA.png",
+        "timestamp" : 1795894314.749
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "09ACEC71-8144-4776-9C5D-71883E907389.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "20-en-buy_0_188B3B02-BD89-45BE-AD97-B9A3D230FD57.png",
+        "timestamp" : 1795894306.405
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "91028169-49D9-4266-93FB-361778F6587B.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "19-dark-bought_0_323BE1A1-C329-4A39-AF62-ACB53B3A0108.png",
+        "timestamp" : 1795894298.579
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "19BDF2B5-668E-494D-8D10-265817CB3018.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "18-dark-buy_0_C96951D1-8FBD-42DD-AE26-DAFFB4C14950.png",
+        "timestamp" : 1795894295.331
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "894BF7C0-E720-4A6D-B0D9-E3B09CDF061E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "17-live-activity_0_438D33FD-3EAF-454B-9274-C96A5D914F14.png",
+        "timestamp" : 1795894282.101
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "F984112A-A86B-4608-9837-EEF763BD3D1D.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "16-reminder_0_D8F74369-4708-4C67-AB63-15E873076FA2.png",
+        "timestamp" : 1795894273.161
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "687A1EAA-0FA8-48A1-9FBC-9C7E9AC3BD8C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "15-restored_0_A0B96700-5C17-4827-A940-FD5DE7CEE89C.png",
+        "timestamp" : 1795894250.426
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "CB420889-A674-4338-BD03-2EE41D3D8257.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "14-undo-snackbar_0_B794DA21-7F68-44F9-8279-3E170D228BE7.png",
+        "timestamp" : 1795894247.602
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "31E2CC16-260E-419A-901B-13EE09C41FAB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "13-edit_0_F79AA9B3-95E2-4AC9-BBA8-8A1DB3854560.png",
+        "timestamp" : 1795894239.819
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "A97B6001-B05F-48BF-A87E-5E33E835D71A.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "12-bought-tab_0_3A79AE9E-5877-4358-8210-1AD5F5F16B60.png",
+        "timestamp" : 1795894234.337
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "C7F54632-F34F-4B3D-97EF-3A759A92B8E8.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "11-buy-tab_0_5358E596-ED72-4291-901E-90E59EDBC1C2.png",
+        "timestamp" : 1795894230.985
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "6C82188C-A99F-4CB3-AB12-B745C5118F87.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "10-search_0_F82F1AB2-310D-487D-A4D6-FF088BB6567C.png",
+        "timestamp" : 1795894212.374
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "17C8FE23-79AA-44E6-89C2-C3FB53DE75A7.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "09-sort-name_0_34D50C9C-24C5-4D64-950F-E9081973B99F.png",
+        "timestamp" : 1795894207.083
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "544EC343-602A-45CA-940B-5DC4D05173C5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "08-sort-price_0_9E6F26A6-6452-4107-96E7-BFFBAB6448F9.png",
+        "timestamp" : 1795894199.869
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "ED9F1A4E-8168-47C8-B75D-D7E7C3F3953E.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "07-three-items_0_9212E388-BD03-4997-9818-2613D5771311.png",
+        "timestamp" : 1795894194.402
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "C72A74A9-2BD9-43FD-AFB3-5DA91A9FCBD2.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "06-stepper-count_0_88F0543D-23AF-4DD3-8217-B842960B1A0B.png",
+        "timestamp" : 1795894167.829
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "3F5C5071-ED1F-469E-A313-F215FC94A3AA.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "05-dedup-plus-one_0_C2E93737-C992-4191-BE3E-3473167B7D49.png",
+        "timestamp" : 1795894145.047
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "F7C7C0D2-9AB7-4133-9A3E-E725862486FB.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "04-two-items_0_49FF534A-08D7-4636-8675-F4D6C95AE9FC.png",
+        "timestamp" : 1795894133.543
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "055387D9-8D73-4F1F-BC1E-B44A4F072169.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "03-add-filled_0_690397B8-2946-46DC-BD9F-5BD480922887.png",
+        "timestamp" : 1795894111.803
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "2FD224A0-C399-4E5E-92E5-2A91CAAC5398.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "02-add-form_0_75A2C845-89C6-438B-BF40-F28301A38264.png",
+        "timestamp" : 1795894080.982
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "899104D2-8090-4D2F-A437-AB864F9B322B",
+        "deviceName" : "iPhone 16",
+        "exportedFileName" : "5B941195-9798-4BD7-BF2D-C3A884F3356C.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "01-empty-list_0_BD559DD8-FA9F-4538-8616-33D5BEDE56A5.png",
+        "timestamp" : 1795894076.456
+      }
+    ],
+    "testIdentifier" : "ShoppingAppUITests/testShoppingFlow()",
+    "testIdentifierURL" : "test://com.apple.xcode/ShoppingApp/ShoppingAppUITests/ShoppingAppUITests/testShoppingFlow"
+  }
+]

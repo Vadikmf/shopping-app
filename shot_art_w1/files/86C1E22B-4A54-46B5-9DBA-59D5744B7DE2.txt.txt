@@ -1,0 +1,4 @@
+Failed to get matching snapshot: No matches found for Elements matching predicate '"weightField" IN identifiers' from input {(
+    TextField, identifier: 'nameField', placeholderValue: 'Например: Молоко',
+    TextField, identifier: 'priceField', placeholderValue: 'Например: 89'
+)}

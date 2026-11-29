@@ -1,0 +1,4 @@
+Query chain:
+ →Find: Target Application 'com.example.ShoppingApp'
+  ↪︎Find: Descendants matching type Stepper
+    ↪︎Find: Elements matching predicate '"qtyStepper" IN identifiers'

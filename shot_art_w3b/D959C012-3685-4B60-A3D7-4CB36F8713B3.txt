@@ -1,0 +1,162 @@
+Application, 0x10158fbd0, pid: 7496, label: 'Покупки' <App element pid: 7496>
+  Window (Main), 0x10159e4a0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362304032.4>
+    Other, 0x101b3c7f0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4362343328.5>
+      Other, 0x101b51060, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4362371072.6>
+        Other, 0x101b06f40, {{-345.0, -723.6}, {1083.0, 2347.9}} <AX element pid: 7496, elementOrHash.elementID: 4343570384.56>
+        Other, 0x10159da60, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4343306464.7>
+          Other, 0x1015a1580, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4343290352.8>
+            Other, 0x101590c80, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4343385120.9>
+              Other, 0x1015a1de0, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4344892192.10>
+                Other, 0x1015a1f00, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4344926912.12>
+                  Other, 0x1015a2020, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4343400560.15>
+                    Other, 0x1015a2140, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4362743904.17>
+                      Other, 0x1015a2260, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4362743120.18>
+                        Other, 0x1015a2380, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4362396160.19>
+                          NavigationBar, 0x1015a24a0, {{16.0, 108.3}, {361.0, 135.9}}, identifier: 'Купить' <AX element pid: 7496, elementOrHash.elementID: 4343452720.20>
+                            Other, 0x1015a25c0, {{240.1, 114.7}, {35.8, 27.6}}, identifier: 'add', label: 'Добавить' <AX element pid: 7496, elementOrHash.elementID: 4371575808.22>
+                              Other, 0x1015a26e0, {{240.1, 114.7}, {35.8, 27.6}} <AX element pid: 7496, elementOrHash.elementID: 4362579184.27>
+                                Button, 0x1015a2800, {{240.1, 114.7}, {35.8, 27.6}}, identifier: 'add', label: 'Добавить' <AX element pid: 7496, elementOrHash.elementID: 4362430176.31>
+                            Other, 0x1015a2920, {{283.3, 112.9}, {79.0, 31.2}}, identifier: 'liveAct', label: 'Воспроизвести' <AX element pid: 7496, elementOrHash.elementID: 4371984384.23>
+                              Other, 0x1015a2a40, {{283.3, 112.9}, {79.0, 31.2}} <AX element pid: 7496, elementOrHash.elementID: 4362632992.28>
+                                Button, 0x1015a2b60, {{283.3, 112.9}, {30.9, 31.2}}, identifier: 'liveAct', label: 'Воспроизвести' <AX element pid: 7496, elementOrHash.elementID: 4362627264.32>
+                                Button, 0x1015a2c80, {{327.1, 112.9}, {35.2, 31.2}}, identifier: 'sortMenu', label: 'Сортировать' <AX element pid: 7496, elementOrHash.elementID: 4362630560.33>
+                                  Button, 0x1015a2da0, {{327.1, 112.9}, {35.2, 31.2}} <AX element pid: 7496, elementOrHash.elementID: 4362591440.35>
+                                    Other, 0x1015a2ec0, {{327.1, 112.9}, {35.2, 31.2}} <AX element pid: 7496, elementOrHash.elementID: 4362635088.38>
+                                      Image, 0x1015a2fe0, {{327.1, 112.9}, {35.2, 31.2}}, identifier: 'arrow.up.arrow.down', label: 'Сортировать' <AX element pid: 7496, elementOrHash.elementID: 4362633424.43>
+                            StaticText, 0x1015a3100, {{30.7, 152.1}, {107.8, 37.4}}, label: 'Купить' <AX element pid: 7496, elementOrHash.elementID: 4344956192.24>
+                            SearchField, 0x1015a3220, {{30.7, 197.4}, {331.6, 33.1}}, label: 'Поиск', placeholderValue: 'Поиск' <AX element pid: 7496, elementOrHash.elementID: 4372003328.25>
+                              Image, 0x1015a3340, {{36.2, 205.1}, {18.7, 17.1}}, identifier: 'magnifyingglass', label: 'Поиск' <AX element pid: 7496, elementOrHash.elementID: 4362463680.29>
+                          Other, 0x10159f000, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4362396912.21>
+                            Other, 0x10159f120, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4362565360.26>
+                              Other, 0x10159f240, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4343446896.30>
+                                Other, 0x10159f360, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4343405232.34>
+                                  CollectionView, 0x10159f480, {{16.0, 59.0}, {361.0, 782.6}} <AX element pid: 7496, elementOrHash.elementID: 4354432000.36>
+                                    Other, 0x10159f5a0, {{1.3, -1321.0}, {390.4, 3341.2}} <AX element pid: 7496, elementOrHash.elementID: 4343496768.39>
+                                    Cell, 0x10159f6c0, {{30.7, 244.2}, {331.6, 192.3}} <AX element pid: 7496, elementOrHash.elementID: 4345830400.40>
+                                      Other, 0x10159f7e0, {{30.7, 244.2}, {331.6, 192.3}} <AX element pid: 7496, elementOrHash.elementID: 4345052560.44>
+                                        Other, 0x10159f900, {{30.7, 244.2}, {331.6, 192.3}} <AX element pid: 7496, elementOrHash.elementID: 4345047296.47>
+                                      Other, 0x10159fa20, {{30.7, 244.2}, {331.6, 192.3}} <AX element pid: 7496, elementOrHash.elementID: 4362635520.45>
+                                        Other, 0x10159fb40, {{30.7, 244.2}, {331.6, 192.3}} <AX element pid: 7496, elementOrHash.elementID: 4346778624.48>
+                                          Other, 0x10159fc60, {{30.7, 244.2}, {331.6, 192.3}} <AX element pid: 7496, elementOrHash.elementID: 4344952528.49>
+                                            Image, 0x10159fd80, {{170.9, 272.1}, {49.9, 42.6}}, identifier: 'cart', label: 'Магазинная Тележка' <AX element pid: 7496, elementOrHash.elementID: 4344937920.50>
+                                            StaticText, 0x10159fea0, {{113.2, 272.1}, {166.6, 83.6}}, label: 'Покупать нечего' <AX element pid: 7496, elementOrHash.elementID: 4345027392.51>
+                                            StaticText, 0x10159ffc0, {{93.0, 358.5}, {207.0, 34.9}}, label: 'Нажмите «+», чтобы добавить позицию.' <AX element pid: 7496, elementOrHash.elementID: 4345028496.52>
+                                    Other, 0x1015a00e0, {{346.7, 201.4}, {27.6, 564.0}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 % <AX element pid: 7496, elementOrHash.elementID: 4362643040.41>
+                                      Other, 0x1015a0200, {{371.5, 756.2}, {2.8, 6.4}} <AX element pid: 7496, elementOrHash.elementID: 4362570768.46>
+                                    Other, 0x1015a0320, {{346.7, 201.4}, {27.6, 564.0}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 % <AX element pid: 7496, elementOrHash.elementID: 4362643040.41>
+                                      Other, 0x1015a0440, {{371.5, 756.2}, {2.8, 6.4}} <AX element pid: 7496, elementOrHash.elementID: 4362570768.46>
+              TabBar, 0x1015a0560, {{16.0, 765.4}, {361.0, 76.2}}, label: 'Панель вкладок' <AX element pid: 7496, elementOrHash.elementID: 4343398560.11>
+                Button, 0x1015a0680, {{17.8, 766.3}, {177.3, 44.1}}, identifier: 'cart', label: 'Купить', Selected <AX element pid: 7496, elementOrHash.elementID: 4343307472.13>
+                  Image, 0x1015a07a0, {{91.6, 770.9}, {29.1, 24.5}}, identifier: 'cart.fill', label: 'магазинная тележка' <AX element pid: 7496, elementOrHash.elementID: 4362385664.16>
+                Button, 0x1015a08c0, {{198.8, 766.3}, {176.4, 44.1}}, identifier: 'checkmark.circle', label: 'Куплено' <AX element pid: 7496, elementOrHash.elementID: 4343416880.14>
+    Other, 0x1015a09e0, {{0.0, 0.0}, {393.0, 852.0}} <AX element pid: 7496, elementOrHash.elementID: 4343575344.53>
+      Other, 0x1015a0b00, {{-393.0, -852.0}, {1179.0, 2556.0}} <AX element pid: 7496, elementOrHash.elementID: 4343567328.54>
+      Other, 0x1015a0c20, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4343681408.55>
+        Other, 0x1015a0d40, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4343580672.57>
+          Other, 0x1015a0e60, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4343683760.58>
+            Other, 0x1015a0f80, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4362465104.59>
+              Other, 0x1015a3660, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4343704480.60>
+                Other, 0x1015a3780, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4362793312.61>
+                  NavigationBar, 0x1015a38a0, {{0.0, 69.0}, {393.0, 108.0}}, identifier: 'Новая позиция' <AX element pid: 7496, elementOrHash.elementID: 4362755600.62>
+                    Other, 0x1015a39c0, {{16.0, 83.0}, {69.7, 28.3}}, identifier: 'cancel', label: 'Отмена' <AX element pid: 7496, elementOrHash.elementID: 4372798976.64>
+                      Other, 0x1015a3ae0, {{16.0, 83.0}, {69.7, 28.3}} <AX element pid: 7496, elementOrHash.elementID: 4362962912.68>
+                        Button, 0x1015a3c00, {{16.0, 83.0}, {69.7, 28.3}}, identifier: 'cancel', label: 'Отмена' <AX element pid: 7496, elementOrHash.elementID: 4362957456.71>
+                    Other, 0x1015a3d20, {{289.0, 83.0}, {88.0, 28.3}}, identifier: 'save', label: 'Добавить' <AX element pid: 7496, elementOrHash.elementID: 4372760576.65>
+                      Other, 0x1015a3e40, {{289.0, 83.0}, {88.0, 28.3}} <AX element pid: 7496, elementOrHash.elementID: 4362942768.69>
+                        Button, 0x1015a3f60, {{289.0, 83.0}, {88.0, 28.3}}, identifier: 'save', label: 'Добавить', Disabled <AX element pid: 7496, elementOrHash.elementID: 4362942336.72>
+                    StaticText, 0x1015a4080, {{16.0, 128.7}, {250.3, 40.7}}, label: 'Новая позиция' <AX element pid: 7496, elementOrHash.elementID: 4362783760.66>
+                  Other, 0x1015a41a0, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4362794064.63>
+                    Other, 0x1015a42c0, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4362889088.67>
+                      Other, 0x1015a43e0, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4362446848.70>
+                        Other, 0x1015a4500, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4345249552.73>
+                          CollectionView, 0x1015a4620, {{0.0, 69.0}, {393.0, 783.0}} <AX element pid: 7496, elementOrHash.elementID: 4346442240.74>
+                            Other, 0x1015a4740, {{-16.0, -1389.0}, {425.0, 1666.3}} <AX element pid: 7496, elementOrHash.elementID: 4667376160.75>
+                            Cell, 0x1015a4860, {{16.0, 177.0}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4371358720.76>
+                              Other, 0x1015a4980, {{16.0, 177.0}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667255648.93>
+                              Other, 0x1015a4aa0, {{16.0, 177.0}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667283104.94>
+                                Other, 0x1015a4bc0, {{16.0, 177.0}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4371380736.116>
+                                  Other, 0x1015a4ce0, {{16.0, 177.0}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4345295696.133>
+                                    StaticText, 0x1015a4e00, {{16.0, 177.0}, {361.0, 38.7}}, label: 'НАИМЕНОВАНИЕ' <AX element pid: 7496, elementOrHash.elementID: 4345067472.144>
+                            Cell, 0x1015a4f20, {{16.0, 215.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4371947520.77>
+                              Other, 0x1015a5040, {{16.0, 215.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4363098224.95>
+                                Other, 0x1015a5160, {{16.0, 215.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4363098720.117>
+                              Other, 0x1015a5280, {{16.0, 215.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4363097296.96>
+                                Other, 0x1015a53a0, {{16.0, 215.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4372866048.118>
+                                  Other, 0x1015a54c0, {{16.0, 215.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345260096.134>
+                                    TextField, 0x1015a55e0, {{32.0, 226.7}, {329.0, 22.0}}, identifier: 'nameField', placeholderValue: 'Например: Молоко' <AX element pid: 7496, elementOrHash.elementID: 4345961472.145>
+                            Other, 0x1015a5700, {{-16.0, 277.3}, {425.0, 100.3}} <AX element pid: 7496, elementOrHash.elementID: 4667329056.78>
+                            Cell, 0x1015a5820, {{16.0, 277.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4373045760.79>
+                              Other, 0x1015a5940, {{16.0, 277.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667303920.97>
+                              Other, 0x1015a5a60, {{16.0, 277.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667256144.98>
+                                Other, 0x1015a5b80, {{16.0, 277.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4373047296.119>
+                                  Other, 0x1015a5ca0, {{16.0, 277.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4345297712.135>
+                                    StaticText, 0x1015a5dc0, {{16.0, 277.3}, {361.0, 38.7}}, label: 'ВЕС / КОЛИЧЕСТВО — НЕОБЯЗАТЕЛЬНО' <AX element pid: 7496, elementOrHash.elementID: 4345029520.146>
+                            Cell, 0x1015a5ee0, {{16.0, 315.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4355558400.80>
+                              Other, 0x1015a6000, {{16.0, 315.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4343705232.99>
+                                Other, 0x1015a6120, {{16.0, 315.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4343581360.120>
+                              Other, 0x1015a6240, {{16.0, 315.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4343490256.100>
+                                Other, 0x1015a6360, {{16.0, 315.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4355561472.121>
+                                  Other, 0x1015a6480, {{16.0, 315.7}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4362215008.136>
+                                    Switch, 0x1015a65a0, {{16.0, 315.7}, {361.0, 44.0}}, identifier: 'weightToggle', label: 'Указать вес / количество', value: 0 <AX element pid: 7496, elementOrHash.elementID: 4362242880.147>
+                                      StaticText, 0x1015a66c0, {{32.0, 327.5}, {198.7, 20.3}}, label: 'Указать вес / количество' <AX element pid: 7496, elementOrHash.elementID: 4345270448.156>
+                                      Switch, 0x1015a67e0, {{312.0, 322.3}, {51.0, 31.0}}, value: 0 <AX element pid: 7496, elementOrHash.elementID: 4363099744.157>
+                            Other, 0x1015a6900, {{-16.0, 377.3}, {425.0, 100.3}} <AX element pid: 7496, elementOrHash.elementID: 4667386048.81>
+                            Cell, 0x1015a6a20, {{16.0, 377.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4372989952.82>
+                              Other, 0x1015a6b40, {{16.0, 377.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667332800.101>
+                              Other, 0x1015a6c60, {{16.0, 377.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667331872.102>
+                                Other, 0x1015a6d80, {{16.0, 377.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4372991488.122>
+                                  Other, 0x1015a6ea0, {{16.0, 377.3}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4362756288.137>
+                                    StaticText, 0x1015a6fc0, {{16.0, 377.3}, {361.0, 38.7}}, label: 'КАТЕГОРИЯ — НЕОБЯЗАТЕЛЬНО' <AX element pid: 7496, elementOrHash.elementID: 4667443824.148>
+                            Cell, 0x1015a70e0, {{16.0, 416.0}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4346644480.83>
+                              Other, 0x1015a7200, {{16.0, 416.0}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345120592.103>
+                                Other, 0x1015a7320, {{16.0, 416.0}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345111104.123>
+                              Other, 0x1015a7440, {{16.0, 416.0}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345127456.104>
+                                Other, 0x1015a7560, {{16.0, 416.0}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345931776.124>
+                                  Other, 0x1015a7680, {{16.0, 416.0}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4362921184.138>
+                                    StaticText, 0x1015a77a0, {{32.0, 427.8}, {82.7, 20.3}}, label: 'Категория' <AX element pid: 7496, elementOrHash.elementID: 4362774976.149>
+                                    Button, 0x1015a78c0, {{32.0, 420.7}, {329.0, 34.7}}, label: 'Категория, Без категории' <AX element pid: 7496, elementOrHash.elementID: 4343754944.150>
+                                      StaticText, 0x1015a79e0, {{230.0, 427.7}, {114.7, 20.3}}, label: 'Без категории' <AX element pid: 7496, elementOrHash.elementID: 4345136000.158>
+                            Other, 0x1015a7b00, {{-16.0, 477.7}, {425.0, 100.3}} <AX element pid: 7496, elementOrHash.elementID: 4667387808.84>
+                            Cell, 0x1015a7c20, {{16.0, 477.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4373069312.85>
+                              Other, 0x1015a7d40, {{16.0, 477.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667326992.105>
+                              Other, 0x1015a7e60, {{16.0, 477.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667324880.106>
+                                Other, 0x1015a7f80, {{16.0, 477.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4373070848.125>
+                                  Other, 0x1015a80a0, {{16.0, 477.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667305440.139>
+                                    StaticText, 0x1015a81c0, {{16.0, 477.7}, {361.0, 38.7}}, label: 'ЦЕНА — НЕОБЯЗАТЕЛЬНО' <AX element pid: 7496, elementOrHash.elementID: 4667341632.151>
+                            Cell, 0x1015a82e0, {{16.0, 516.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4347215360.86>
+                              Other, 0x1015a8400, {{16.0, 516.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345173008.107>
+                                Other, 0x1015a8520, {{16.0, 516.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345173504.126>
+                              Other, 0x1015a8640, {{16.0, 516.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345121552.108>
+                                Other, 0x1015a8760, {{16.0, 516.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4347353088.127>
+                                  Other, 0x1015a8880, {{16.0, 516.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4667284640.140>
+                                    TextField, 0x1015a89a0, {{32.0, 527.3}, {329.0, 22.0}}, identifier: 'priceField', placeholderValue: 'Например: 89' <AX element pid: 7496, elementOrHash.elementID: 4347354624.152>
+                            Other, 0x1015a8ac0, {{-16.0, 577.7}, {425.0, 1712.7}} <AX element pid: 7496, elementOrHash.elementID: 4667389568.87>
+                            Cell, 0x1015a8be0, {{16.0, 577.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4373079552.88>
+                              Other, 0x1015a8d00, {{16.0, 577.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667352944.109>
+                              Other, 0x1015a8e20, {{16.0, 577.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667313264.110>
+                                Other, 0x1015a8f40, {{16.0, 577.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4373081088.128>
+                                  Other, 0x1015a9060, {{16.0, 577.7}, {361.0, 38.7}} <AX element pid: 7496, elementOrHash.elementID: 4667238624.141>
+                                    StaticText, 0x1015a9180, {{16.0, 577.7}, {361.0, 38.7}}, label: 'НАПОМИНАНИЕ — НЕОБЯЗАТЕЛЬНО' <AX element pid: 7496, elementOrHash.elementID: 4362738112.153>
+                            Cell, 0x1015a92a0, {{16.0, 616.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4371878912.89>
+                              Other, 0x1015a93c0, {{16.0, 616.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4667267264.111>
+                                Other, 0x1015a94e0, {{16.0, 616.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4667267760.129>
+                              Other, 0x1015a9600, {{16.0, 616.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4667266240.112>
+                                Other, 0x1015a9720, {{16.0, 616.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4372882432.130>
+                                  Other, 0x1015a9840, {{16.0, 616.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4362843680.142>
+                                    Switch, 0x1015a9960, {{16.0, 616.3}, {361.0, 44.0}}, identifier: 'reminderToggle', label: 'Напомнить', value: 0 <AX element pid: 7496, elementOrHash.elementID: 4363100912.154>
+                                      StaticText, 0x1015a9a80, {{32.0, 628.2}, {89.3, 20.3}}, label: 'Напомнить' <AX element pid: 7496, elementOrHash.elementID: 4667286064.159>
+                                      Switch, 0x1015a9ba0, {{312.0, 623.0}, {51.0, 31.0}}, value: 0 <AX element pid: 7496, elementOrHash.elementID: 4345195712.160>
+                            Cell, 0x1015a9cc0, {{16.0, 660.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4347349504.90>
+                              Other, 0x1015a9de0, {{16.0, 660.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345198400.113>
+                                Other, 0x101a58430, {{16.0, 660.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345198896.131>
+                              Other, 0x101a571b0, {{16.0, 660.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4345197472.114>
+                                Other, 0x101a586b0, {{16.0, 660.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4347389440.132>
+                                  Other, 0x101a595a0, {{16.0, 660.3}, {361.0, 44.0}} <AX element pid: 7496, elementOrHash.elementID: 4363038688.143>
+                                    Switch, 0x101a59bd0, {{16.0, 660.3}, {361.0, 44.0}}, identifier: 'geoToggle', label: 'Рядом с магазином', value: 0 <AX element pid: 7496, elementOrHash.elementID: 4363037792.155>
+                                      StaticText, 0x101a59ff0, {{32.0, 672.2}, {157.3, 20.3}}, label: 'Рядом с магазином' <AX element pid: 7496, elementOrHash.elementID: 4363107472.161>
+                                      Switch, 0x101a53d40, {{312.0, 667.0}, {51.0, 31.0}}, value: 0 <AX element pid: 7496, elementOrHash.elementID: 4667253968.162>
+                            Other, 0x101a55280, {{32.0, 660.0}, {345.0, 0.3}} <AX element pid: 7496, elementOrHash.elementID: 4667391392.91>
+                            Other, 0x101a5bd70, {{360.0, 125.0}, {30.0, 677.7}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 % <AX element pid: 7496, elementOrHash.elementID: 4362992640.92>
+                              Other, 0x101a5be90, {{387.0, 808.0}, {3.0, 7.0}} <AX element pid: 7496, elementOrHash.elementID: 4362993104.115>
+                            Other, 0x101a5bfb0, {{360.0, 125.0}, {30.0, 677.7}}, label: 'Вертикальная полоса прокрутки, 1 страница', value: 0 % <AX element pid: 7496, elementOrHash.elementID: 4362992640.92>
+                              Other, 0x101a5c0d0, {{387.0, 808.0}, {3.0, 7.0}} <AX element pid: 7496, elementOrHash.elementID: 4362993104.115>
