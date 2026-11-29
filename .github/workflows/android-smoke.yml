@@ -1,0 +1,89 @@
+name: Android emulator smoke
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-smoke.yml'
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Assemble debug APK
+        working-directory: android
+        run: gradle --no-daemon --console=plain assembleDebug
+
+      - name: Install Android SDK + emulator image
+        run: |
+          set -euo pipefail
+          export ANDROID_SDK_ROOT="$HOME/android-sdk"
+          mkdir -p "$ANDROID_SDK_ROOT/cmdline-tools"
+          cd "$ANDROID_SDK_ROOT/cmdline-tools"
+          curl -fsSL -o ct.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q ct.zip && mv cmdline-tools latest
+          export PATH="$ANDROID_SDK_ROOT/cmdline-tools/latest/bin:$PATH"
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platform-tools" "emulator" "platforms;android-34" \
+            "system-images;android-34;google_apis;x86_64" >/dev/null
+          avdmanager create avd -n smoke \
+            -k "system-images;android-34;google_apis;x86_64" -d pixel_tablet --force
+          {
+            echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
+            echo "ANDROID_HOME=$ANDROID_SDK_ROOT"
+          } >> "$GITHUB_ENV"
+          echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$ANDROID_SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+          echo "$ANDROID_SDK_ROOT/emulator" >> "$GITHUB_PATH"
+
+      - name: Boot emulator (tablet profile)
+        run: |
+          set -euo pipefail
+          ls -l /dev/kvm
+          nohup emulator -avd smoke -no-window -no-audio -no-boot-anim \
+            -gpu swiftshader_indirect -no-snapshot -camera-back none -camera-front none \
+            -qemu -m 3072 >/dev/null 2>&1 &
+          adb wait-for-device
+          boot=""
+          for i in $(seq 1 150); do
+            boot=$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)
+            [ "$boot" = "1" ] && break
+            sleep 2
+          done
+          echo "boot_completed=$boot"
+          [ "$boot" = "1" ]
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+
+      - name: Install app and run smoke test
+        run: |
+          adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+          adb shell dumpsys window | grep -m1 mCurrentFocus || true
+          python3 android/scripts/smoke.py
+
+      - name: Dump crash log on failure
+        if: failure()
+        run: |
+          adb logcat -d -s AndroidRuntime:E ActivityTaskManager:I System.err:W Pokupki:V | tail -n 200 || true
+
+      - name: Upload emulator screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: emulator-shots
+          path: emulator_shots/
+          if-no-files-found: warn
