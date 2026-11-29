@@ -336,23 +336,36 @@ final class ShoppingAppUITests: XCTestCase {
                       "add form for \(name)")
         if weight != nil || qty != nil { ensureWeightVisible() }
         if let weight {
-            tap(app.textFields["weightField"], "weightField")
-            app.textFields["weightField"].typeText(weight)
+            typeInto(app.textFields["weightField"], weight)
         }
         if let qty, qty > 1 {
             tap(pickerButton(startingWith: "Единица"), "unit-picker")
             tap(pickerItem("шт"), "menu-шт")
             for _ in 1..<qty { tap(app.buttons["qtyPlus"], "qtyPlus") }
         }
-        tap(app.textFields["nameField"], "nameField")
-        app.textFields["nameField"].typeText(name)
+        typeInto(app.textFields["nameField"], name)
         if let price {
-            tap(app.textFields["priceField"], "priceField")
-            app.textFields["priceField"].typeText(price)
+            typeInto(app.textFields["priceField"], price)
         }
         tap(app.buttons["save"], "save")
         XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5),
                       "add \(name) failed")
+    }
+
+    /// Ввод в текстовое поле с гарантией фокуса: на больших экранах нижние
+    /// поля шита оказываются под клавиатурой — тап «синтезируется» без фокуса
+    /// и typeText падает. Скроллим форму, пока поле не ляжет ВЫШЕ клавиатуры.
+    private func typeInto(_ field: XCUIElement, _ text: String) {
+        let kb = app.keyboards.firstMatch
+        for _ in 1...3 {
+            guard field.exists else { break }
+            let kbTop = kb.exists ? kb.frame.minY : 100
+            if field.frame.maxY < kbTop - 10 { break }
+            app.swipeUp()
+        }
+        field.tap()
+        usleep(300_000)
+        field.typeText(text)
     }
 
     // MARK: — Store-кадры (отдельный прогон на iPhone 16 Pro Max,
