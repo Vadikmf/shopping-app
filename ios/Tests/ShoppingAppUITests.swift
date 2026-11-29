@@ -154,22 +154,17 @@ final class ShoppingAppUITests: XCTestCase {
 
         // Тумблер веса: с повторами — тап по широкому Switch бывает капризен.
         ensureWeightVisible()
-        tap(app.textFields["weightField"], "weightField")
-        app.textFields["weightField"].typeText("1")
-        tap(app.textFields["nameField"], "nameField")
-        app.textFields["nameField"].typeText("Молоко")
-        tap(app.textFields["priceField"], "priceField")
-        app.textFields["priceField"].typeText("89")
+        typeInto(app.textFields["priceField"], "89")
+        typeInto(app.textFields["weightField"], "1")
+        typeInto(app.textFields["nameField"], "Молоко")
         shot("03-add-filled")
         tap(app.buttons["save"], "save")
 
         // ── добавление: Хлеб только с ценой (вес не указан)
         tap(app.buttons["add"], "add")
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
-        tap(app.textFields["nameField"], "nameField")
-        app.textFields["nameField"].typeText("Хлеб")
-        tap(app.textFields["priceField"], "priceField")
-        app.textFields["priceField"].typeText("55")
+        typeInto(app.textFields["priceField"], "55")
+        typeInto(app.textFields["nameField"], "Хлеб")
         tap(app.buttons["save"], "save")
 
         XCTAssertTrue(app.staticTexts["Молоко"].waitForExistence(timeout: 5))
@@ -179,8 +174,7 @@ final class ShoppingAppUITests: XCTestCase {
         // ── повтор «Молоко» = +1, а не дубликат: было 1 кг → стало 2 кг
         tap(app.buttons["add"], "add")
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5))
-        tap(app.textFields["nameField"], "nameField")
-        app.textFields["nameField"].typeText("Молоко")
+        typeInto(app.textFields["nameField"], "Молоко")
         tap(app.buttons["save"], "save")
         XCTAssertTrue(app.staticTexts["2 кг"].waitForExistence(timeout: 5),
                       "dedup +1 failed")
@@ -201,8 +195,7 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertEqual(app.staticTexts["qtyValue"].label, "3", "qtyPlus taps failed")
         tap(app.buttons["qtyMinus"], "qtyMinus")
         XCTAssertEqual(app.staticTexts["qtyValue"].label, "2", "qtyMinus tap failed")
-        tap(app.textFields["nameField"], "nameField")
-        app.textFields["nameField"].typeText("Яйца")
+        typeInto(app.textFields["nameField"], "Яйца")
         tap(app.buttons["save"], "save")
         XCTAssertTrue(app.staticTexts["Яйца"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["2 шт"].waitForExistence(timeout: 5),
@@ -335,34 +328,30 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5),
                       "add form for \(name)")
         if weight != nil || qty != nil { ensureWeightVisible() }
-        if let weight {
-            typeInto(app.textFields["weightField"], weight)
-        }
         if let qty, qty > 1 {
             tap(pickerButton(startingWith: "Единица"), "unit-picker")
             tap(pickerItem("шт"), "menu-шт")
             for _ in 1..<qty { tap(app.buttons["qtyPlus"], "qtyPlus") }
         }
-        typeInto(app.textFields["nameField"], name)
+        // ввод снизу вверх: price → weight → name (см. typeInto)
         if let price {
             typeInto(app.textFields["priceField"], price)
         }
+        if let weight {
+            typeInto(app.textFields["weightField"], weight)
+        }
+        typeInto(app.textFields["nameField"], name)
         tap(app.buttons["save"], "save")
         XCTAssertTrue(app.staticTexts[name].waitForExistence(timeout: 5),
                       "add \(name) failed")
     }
 
-    /// Ввод в текстовое поле с гарантией фокуса: на больших экранах нижние
-    /// поля шита оказываются под клавиатурой — тап «синтезируется» без фокуса
-    /// и typeText падает. Скроллим форму, пока поле не ляжет ВЫШЕ клавиатуры.
+    /// Ввод в поле формы. Порядок вызовов ОБЯЗАТЕЛЕН снизу вверх
+    /// (цена → вес → название): открытая клавиатура перекрывает всё НИЖЕ
+    /// сфокусированного поля, поэтому следующий всегда видимый тап работает.
+    /// Обратный порядок на iPhone 16 Pro Max даёт тап по клавиатуре и
+    /// «Neither element nor any descendant has keyboard focus» у typeText.
     private func typeInto(_ field: XCUIElement, _ text: String) {
-        let kb = app.keyboards.firstMatch
-        for _ in 1...3 {
-            guard field.exists else { break }
-            let kbTop = kb.exists ? kb.frame.minY : 100
-            if field.frame.maxY < kbTop - 10 { break }
-            app.swipeUp()
-        }
         field.tap()
         usleep(300_000)
         field.typeText(text)
@@ -408,12 +397,9 @@ final class ShoppingAppUITests: XCTestCase {
         XCTAssertTrue(app.textFields["nameField"].waitForExistence(timeout: 5),
                       "add form (store)")
         ensureWeightVisible()
-        tap(app.textFields["weightField"], "weightField")
-        app.textFields["weightField"].typeText("0.3")
-        tap(app.textFields["nameField"], "nameField")
-        app.textFields["nameField"].typeText("Творог")
-        tap(app.textFields["priceField"], "priceField")
-        app.textFields["priceField"].typeText("139")
+        typeInto(app.textFields["priceField"], "139")
+        typeInto(app.textFields["weightField"], "0.3")
+        typeInto(app.textFields["nameField"], "Творог")
         shot("st-03-add")
         tap(app.buttons["save"], "save")
         XCTAssertTrue(app.staticTexts["Творог"].waitForExistence(timeout: 5))
