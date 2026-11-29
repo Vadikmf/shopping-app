@@ -19,7 +19,7 @@ data class UiState(
 
 class ShopViewModel(app: Application) : AndroidViewModel(app) {
     private val store = ItemStore(app)
-    private val scope = app
+    private val appContext = app.applicationContext
 
     private val _state = MutableStateFlow(UiState())
     val state: StateFlow<UiState> = _state
@@ -89,22 +89,22 @@ class ShopViewModel(app: Application) : AndroidViewModel(app) {
             }
         }
         if (draft.reminderAt != null) {
-            Reminders.schedule(scope.application, draft, draft.reminderAt!!)
+            Reminders.schedule(appContext, draft, draft.reminderAt!!)
         }
     }
 
     fun update(item: Item) {
         mutate { store.update(item) }
         if (item.reminderAt != null) {
-            Reminders.schedule(scope.application, item, item.reminderAt!!)
+            Reminders.schedule(appContext, item, item.reminderAt!!)
         } else {
-            Reminders.cancel(scope.application, item.id)
+            Reminders.cancel(appContext, item.id)
         }
     }
 
     fun delete(item: Item) {
         mutate { store.delete(item.id) }
-        Reminders.cancel(scope.application, item.id)
+        Reminders.cancel(appContext, item.id)
     }
 
     fun restore(item: Item) {

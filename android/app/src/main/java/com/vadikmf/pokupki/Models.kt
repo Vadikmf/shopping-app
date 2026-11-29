@@ -2,6 +2,7 @@ package com.vadikmf.pokupki
 
 import java.text.NumberFormat
 import java.util.Locale
+import kotlin.math.roundToLong
 
 /** Единицы измерения для веса / количества (зеркаляет iOS Unit). */
 enum class UnitKind(val raw: String) {

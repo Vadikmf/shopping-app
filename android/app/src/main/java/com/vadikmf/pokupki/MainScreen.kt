@@ -5,6 +5,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -245,7 +246,7 @@ fun MainScreen(vm: ShopViewModel = viewModel()) {
                         message = "Позиция удалена",
                         actionLabel = "Отменить",
                     )
-                    if (result == SnackbarResult.ActionPressed) vm.restore(snapshot)
+                    if (result == SnackbarResult.ActionPerformed) vm.restore(snapshot)
                 }
             },
             onRequestNotifPermission = requestNotifPermission,

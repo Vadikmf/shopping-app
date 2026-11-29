@@ -196,7 +196,7 @@ fun AddEditSheet(
             Spacer(Modifier.height(14.dp))
 
             SectionLabel("Категория — необязательно")
-            ExposedDropdownMenuBox {
+            ExposedDropdownMenuBox(expanded = catMenu, onExpandedChange = { catMenu = it }) {
                 OutlinedTextField(
                     value = ItemCategory.from(category).title,
                     onValueChange = { },

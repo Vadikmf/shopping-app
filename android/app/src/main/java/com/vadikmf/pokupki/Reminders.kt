@@ -70,14 +70,18 @@ class ReminderWorker(appContext: Context, params: WorkerParameters) :
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val notification = NotificationCompat.Builder(applicationContext, Reminders.CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.stat_sys_download_done)
+            .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle("Купить")
             .setContentText(name)
             .setAutoCancel(true)
             .setContentIntent(pi)
             .build()
-        NotificationManagerCompat.from(applicationContext)
-            .tryNotify(("remind_" + id).hashCode(), notification)
+        val nm = NotificationManagerCompat.from(applicationContext)
+        try {
+            nm.notify(("remind_" + id).hashCode(), notification)
+        } catch (_: SecurityException) {
+            // разрешение на уведомления отозвано
+        }
         return Result.success()
     }
 }
